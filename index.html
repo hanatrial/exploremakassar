@@ -362,5 +362,46 @@ rb.onclick=function(){
 render();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script>
+<script type="module">
+// Sinkron online (Firestore): centang, daftar dihapus, dan dipulihkan dipakai bersama semua perangkat.
+// Tanpa internet/Firebase, aplikasi tetap jalan lokal (localStorage) seperti sebelumnya.
+const CFG={apiKey:"AIzaSyCA8Q8athqYIsY3By5wPxcU97GjDBR6DAs",authDomain:"mds-sulawesi.firebaseapp.com",projectId:"mds-sulawesi",storageBucket:"mds-sulawesi.firebasestorage.app",messagingSenderId:"511949021685",appId:"1:511949021685:web:bc32007af0555449e7c0bc"};
+const DOC_ID="makassar-checklist-b7f8b74f420aadd624c2";
+try{
+  const V="https://www.gstatic.com/firebasejs/10.12.2/";
+  const {initializeApp}=await import(V+"firebase-app.js");
+  const {getFirestore,doc,onSnapshot,setDoc,arrayUnion,arrayRemove}=await import(V+"firebase-firestore.js");
+  const ref=doc(getFirestore(initializeApp(CFG)),"lists",DOC_ID);
+  const F={done:"done",gone:"gone",rest:"rest"};          // nama kolom -> himpunan global di halaman
+  const cur=f=>window[F[f]];
+  const known={done:new Set(),gone:new Set(),rest:new Set()};   // keadaan terakhir yang diketahui ada di server
+  let ready=false;
+  const sendDiff=f=>{
+    if(!ready)return;
+    const now=cur(f),add=[...now].filter(x=>!known[f].has(x)),rem=[...known[f]].filter(x=>!now.has(x));
+    if(add.length){known[f]=new Set([...known[f],...add]);setDoc(ref,{[f]:arrayUnion(...add)},{merge:true}).catch(()=>{})}
+    if(rem.length){rem.forEach(x=>known[f].delete(x));setDoc(ref,{[f]:arrayRemove(...rem)},{merge:true}).catch(()=>{})}
+  };
+  for(const [fn,f] of [["save","done"],["saveGone","gone"],["saveRest","rest"]]){
+    const orig=window[fn];
+    window[fn]=function(){orig.apply(this,arguments);sendDiff(f)};
+  }
+  let first=true;
+  onSnapshot(ref,snap=>{
+    if(snap.metadata.hasPendingWrites)return;
+    const d=snap.exists()?snap.data():{};
+    for(const f of Object.keys(F))known[f]=new Set(d[f]||[]);
+    if(first){ // pertama kali tersambung: gabungkan isi lokal supaya centang lama tidak hilang
+      first=false;ready=true;
+      for(const f of Object.keys(F)){const add=[...cur(f)].filter(x=>!known[f].has(x));if(add.length){setDoc(ref,{[f]:arrayUnion(...add)},{merge:true}).catch(()=>{});add.forEach(x=>known[f].add(x))}}
+    }
+    // server jadi acuan: tarik ke halaman
+    window.done=new Set(known.done);window.gone=new Set(known.gone);window.rest=new Set(known.rest);
+    window.REM.forEach(p=>{if(window.rest.has(p[1])&&!window.ALL.some(a=>a[1]===p[1]))window.ALL.push(p)});
+    try{localStorage.setItem(window.KEY,JSON.stringify([...window.done]));localStorage.setItem(window.GKEY,JSON.stringify([...window.gone]));localStorage.setItem(window.RKEY,JSON.stringify([...window.rest]))}catch(e){}
+    window.refresh();window.render();
+  },()=>{});
+}catch(e){console.warn("Sinkron online mati, mode lokal",e)}
+</script>
 </body>
 </html>
