@@ -70,6 +70,9 @@ body.map #list,body.map .foot,body.map #trash{display:none}
 .cf input{flex:1;min-width:0;font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
 .cf button{font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:var(--accfg)}
 .cf+small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.pin{box-sizing:border-box;width:28px;height:28px;border-radius:50%;border:3px solid;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.pin.approx{border-style:dashed}
+.pin.seen{filter:grayscale(1);opacity:.55}
 </style>
 </head>
 <body>
@@ -508,6 +511,7 @@ function coordForm(p){
     d.appendChild(coordForm(p));
     return d;
   }
+  var ICO={k:"☕",m:"🍜",d:"🍰"};
   function draw(){
     if(!map)return;
     layer.clearLayers();marks={};
@@ -516,12 +520,13 @@ function coordForm(p){
       var g=GEO[p[1]],v=done.has(p[1]);
       var k=g[0]+","+g[1],n=seen[k]||0;seen[k]=n+1;   // titik kembar (satu jalan) disebar melingkar supaya bisa diketuk
       var r=n?0.00025*Math.sqrt(n):0,t=n*2.4;
-      var m=L.circleMarker([g[0]+r*Math.sin(t),g[1]+r*Math.cos(t)],{radius:8,weight:2,color:v?"#868e96":COL[p[0]],fillColor:v?"#868e96":COL[p[0]],fillOpacity:g[2]?0.25:0.9,dashArray:g[2]?"3 3":null});
+      var m=L.marker([g[0]+r*Math.sin(t),g[1]+r*Math.cos(t)],{title:p[1],icon:L.divIcon({className:"",iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-14],
+        html:'<div class="pin'+(g[2]?" approx":"")+(v?" seen":"")+'" style="border-color:'+COL[p[0]]+'">'+ICO[p[0]]+"</div>"})});
       m.bindPopup(function(){return popup(p)},{maxWidth:260});
       m.addTo(layer);marks[p[1]]=m;
     });
     var all=D.filter(function(p){return (f==="all"||p[0]===f)}).length;
-    $("minfo").textContent=L2.length+" tempat di peta (dari "+all+"). Titik penuh = tepat, titik putus-putus = perkiraan. Abu-abu = sudah dikunjungi.";
+    $("minfo").textContent=L2.length+" tempat di peta (dari "+all+"). ☕ kopi, 🍜 makan, 🍰 dessert. Garis putus-putus = posisi perkiraan. Pudar = sudah dikunjungi.";
     if(!fitted&&L2.length){map.setView([-5.147,119.432],13);fitted=true}
     if(mine)list();
   }
