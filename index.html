@@ -439,7 +439,7 @@ function render(){
         gone.add(p[1]);done.delete(p[1]);armedDel="";saveGone();save();refresh();render();
       };
       r.appendChild(lb);r.appendChild(a);r.appendChild(x);list.appendChild(r);
-      if(openN===p[1]){var nt=el("div","note",NOTES[p[1]]||"Belum ada catatan untuk tempat ini.");nt.appendChild(coordForm(p));list.appendChild(nt)}
+      if(openN===p[1]){var nt=el("div","note",NOTES[p[1]]||"Belum ada catatan untuk tempat ini.");list.appendChild(nt)}
     });
   });
   if(!shown)list.appendChild(el("p","empty",hide&&!term&&f==="all"?"Semua sudah dikunjungi.":"Tidak ada tempat yang cocok."));
@@ -477,24 +477,6 @@ function parsePos(t){
   var a=+m[1],b=+m[2];
   return a>-6&&a<-4.5&&b>119&&b<120.2?[a,b]:null;   // harus di sekitar Makassar
 }
-function coordForm(p){
-  var w=el("div"),f2=el("div","cf"),i=document.createElement("input"),b=el("button","","Simpan");
-  i.placeholder="Tempel koordinat: -5.1331, 119.4102";i.setAttribute("aria-label","Koordinat "+p[1]);
-  var info=el("small","",USERPOS[p[1]]?"Titik tersimpan: "+USERPOS[p[1]].join(", "):GEO[p[1]]?(GEO[p[1]][2]?"Titik di peta masih perkiraan.":""):"Belum ada titik di peta.");
-  b.type="button";
-  b.onclick=function(){
-    var v=parsePos(i.value);
-    if(!v){info.textContent=/goo\.gl/.test(i.value)?"Link pendek tidak bisa dibaca. Di Google Maps tekan lama tempatnya, lalu salin angka koordinatnya.":"Tidak terbaca. Contoh: -5.1331, 119.4102";return}
-    USERPOS[p[1]]=v;applyPos();
-    try{localStorage.setItem(PKEY,JSON.stringify(USERPOS))}catch(e){}
-    if(pushPos)pushPos(p[1],v);
-    i.value="";info.textContent="Tersimpan ✓ "+v.join(", ");
-  };
-  i.onkeydown=function(e){if(e.key==="Enter")b.onclick()};
-  f2.appendChild(i);f2.appendChild(b);w.appendChild(f2);w.appendChild(info);
-  w.onclick=function(e){e.stopPropagation()};
-  return w;
-}
 (function(){
   var COL={k:"#0f766e",m:"#d9480f",d:"#c2255c"},map,layer,me,mine,marks={},fitted=false;
   var $=function(i){return document.getElementById(i)};
@@ -507,7 +489,6 @@ function coordForm(p){
     d.appendChild(el("div","",NOTES[p[1]]||"Belum ada catatan."));
     if(g[2])d.appendChild(el("div","minfo","Titik di peta perkiraan (posisi jalan). Cek posisi pasti di Google Maps."));
     var a=el("a","","Google Maps: foto & rute");a.href=url(p);a.target="_blank";a.rel="noopener";d.appendChild(a);
-    d.appendChild(coordForm(p));
     return d;
   }
   var ICO={k:"☕",m:"🍜",d:"🍰"};
