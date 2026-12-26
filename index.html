@@ -73,6 +73,8 @@ body.map #list,body.map .foot,body.map #trash{display:none}
 .pin{box-sizing:border-box;width:28px;height:28px;border-radius:50%;border:3px solid;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .pin.approx{border-style:dashed}
 .pin.seen{filter:grayscale(1);opacity:.55}
+.visit{display:flex;align-items:center;gap:8px;margin:6px 0;padding:6px 0;font-weight:600;cursor:pointer}
+.visit input{width:22px;height:22px;margin:0;accent-color:#0f766e}
 </style>
 </head>
 <body>
@@ -557,7 +559,10 @@ function parsePos(t){
   function popup(p){
     var g=GEO[p[1]],d=el("div");
     d.appendChild(el("b","",p[1]));
-    d.appendChild(el("div","",CATS[p[0]]+(done.has(p[1])?" · ✓ sudah dikunjungi":"")));
+    d.appendChild(el("div","",CATS[p[0]]));
+    var lb=el("label","visit"),cb=document.createElement("input");cb.type="checkbox";cb.checked=done.has(p[1]);
+    cb.onchange=function(){cb.checked?done.add(p[1]):done.delete(p[1]);save();render();if(marks[p[1]])marks[p[1]].openPopup()};
+    lb.appendChild(cb);lb.appendChild(el("span","","Sudah dikunjungi"));d.appendChild(lb);
     if(p[2])d.appendChild(el("div","minfo",p[2]));
     d.appendChild(el("div","",NOTES[p[1]]||"Belum ada catatan."));
     if(g[2])d.appendChild(el("div","minfo","Titik di peta perkiraan (posisi jalan). Cek posisi pasti di Google Maps."));
