@@ -62,6 +62,13 @@ body.map #list,body.map .foot,body.map #trash{display:none}
 #mapbtn{float:right}
 .mapbar .go{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
 .minfo{color:var(--muted);font-size:13px;margin:8px 0 0}
+.locf{display:flex;gap:6px;margin-top:12px;align-items:center}
+.locf input[type=search]{margin:0;flex:1;min-width:0}
+.locf button,#locres button{font:inherit;font-size:14px;font-weight:600;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+#locres button{display:block;width:100%;text-align:left;margin-top:6px;font-weight:500}
+#locres small{display:block;color:var(--muted)}
+.mapbar button[aria-pressed=true]{outline:2px solid var(--acc)}
+.mypin{font-size:32px;line-height:32px}
 .near{display:block;width:100%;text-align:left;font:inherit;padding:10px 12px;margin-top:6px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 .near small{display:block;color:var(--muted)}
 .leaflet-popup-content{font:14px/1.4 "Bricolage Grotesque",system-ui,sans-serif;max-height:220px;overflow:auto}
@@ -94,7 +101,9 @@ body.map #list,body.map .foot,body.map #trash{display:none}
 </div></header>
 <main><div class="wrap">
 <div id="mapbox">
-<div class="mapbar"><button class="go" id="near" type="button">📍 Terdekat dari saya</button></div>
+<form class="locf" id="locf"><input type="search" id="loc" placeholder="Cari lokasi atau tempat, mis. Losari" aria-label="Cari lokasi atau tempat" enterkeyhint="search"><button type="submit">Cari</button></form>
+<div id="locres"></div>
+<div class="mapbar"><button class="go" id="near" type="button">📍 Terdekat dari saya</button><button id="drop" type="button" aria-pressed="false">📌 Taruh pin</button><button id="unpin" type="button" hidden>✕ Hapus pin</button></div>
 <p class="minfo" id="minfo"></p><div id="map"></div><div id="nearlist"></div></div>
 <div id="list"></div>
 <div class="foot"><button id="hide" aria-pressed="false">Sembunyikan yang sudah</button><button id="reset">Reset centang</button><button id="restore">Lihat yang dihapus</button></div><div id="trash"></div>
@@ -660,7 +669,7 @@ function parsePos(t){
   return a>-6&&a<-4.5&&b>119&&b<120.2?[a,b]:null;   // harus di sekitar Makassar
 }
 (function(){
-  var COL={k:"#0f766e",m:"#d9480f",d:"#c2255c",f:"#5f3dc4",g:"#b08900",n:"#8a3b12"},map,layer,me,mine,marks={},fitted=false;
+  var COL={k:"#0f766e",m:"#d9480f",d:"#c2255c",f:"#5f3dc4",g:"#b08900",n:"#8a3b12"},map,layer,me,mine,marks={},fitted=false,refName="saya",pinMode=false;
   var $=function(i){return document.getElementById(i)};
   function visible(){return D.filter(function(p){return GEO[p[1]]&&(f==="all"||p[0]===f)&&hit(p)&&!(hide&&done.has(p[1]))})}
   function popup(p){
@@ -697,12 +706,12 @@ function parsePos(t){
   }
   function km(a,b){var r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2),y=Math.sin((b[1]-a[1])*r/2);return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a[0]*r)*Math.cos(b[0]*r)*y*y))}
   function list(){
-    var cat=f==="all"?"k":f,box=$("nearlist");box.textContent="";
-    var L2=D.filter(function(p){return GEO[p[1]]&&p[0]===cat&&!(hide&&done.has(p[1]))}).map(function(p){return [km(mine,GEO[p[1]]),p]}).sort(function(a,b){return a[0]-b[0]}).slice(0,8);
-    box.appendChild(el("h2","",CATS[cat]+" terdekat"));
+    var box=$("nearlist");box.textContent="";
+    var L2=D.filter(function(p){return GEO[p[1]]&&(f==="all"||p[0]===f)&&hit(p)&&!(hide&&done.has(p[1]))}).map(function(p){return [km(mine,GEO[p[1]]),p]}).sort(function(a,b){return a[0]-b[0]}).slice(0,8);
+    box.appendChild(el("h2","",(f==="all"?"Tempat":CATS[f])+" terdekat dari "+refName));
     L2.forEach(function(x){
       var p=x[1],b=el("button","near",p[1]);b.type="button";
-      b.appendChild(el("small","",(GEO[p[1]][2]?"± ":"")+(x[0]<1?Math.round(x[0]*1000)+" m":x[0].toFixed(1)+" km")+" garis lurus"+(done.has(p[1])?" · sudah dikunjungi":"")));
+      b.appendChild(el("small","",(GEO[p[1]][2]?"± ":"")+(x[0]<1?Math.round(x[0]*1000)+" m":x[0].toFixed(1)+" km")+" garis lurus"+(done.has(p[1])?" · sudah dikunjungi":"")+(f==="all"?" · "+CATS[p[0]]:"")));
       b.onclick=function(){var m=marks[p[1]];if(!m){$("q").value="";term="";$("qm").value="";menuTerm="";render();m=marks[p[1]]}if(m){$("map").scrollIntoView({block:"center"});map.setView(m.getLatLng(),16);m.openPopup()}};
       box.appendChild(b);
     });
@@ -725,6 +734,8 @@ function parsePos(t){
         map=L.map("map").setView(CITIES[city].pusat,13);
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
         layer=L.layerGroup().addTo(map);
+        map.on("click",function(e){if(pinMode)setPin([e.latlng.lat,e.latlng.lng])});
+        map.on("contextmenu",function(e){setPin([e.latlng.lat,e.latlng.lng])});   // tekan lama di HP
       }
       map.invalidateSize();draw();
     });
@@ -736,16 +747,48 @@ function parsePos(t){
     btn.textContent="Mencari lokasi…";
     navigator.geolocation.getCurrentPosition(function(pos){
       btn.textContent="📍 Perbarui lokasi saya";
-      mine=[pos.coords.latitude,pos.coords.longitude];
-      if(me)map.removeLayer(me);
-      me=L.circleMarker(mine,{radius:9,color:"#fff",weight:3,fillColor:"#1c7ed6",fillOpacity:1}).bindPopup("Lokasimu sekarang").addTo(map);
-      map.setView(mine,15);list();
+      setRef([pos.coords.latitude,pos.coords.longitude],"saya",L.circleMarker([pos.coords.latitude,pos.coords.longitude],{radius:9,color:"#fff",weight:3,fillColor:"#1c7ed6",fillOpacity:1}).bindPopup("Lokasimu sekarang"),15);
     },function(err){
       btn.textContent="📍 Terdekat dari saya";
       $("minfo").textContent=err.code===1?"Izin lokasi ditolak. Aktifkan izin lokasi untuk situs ini di pengaturan HP.":"Lokasi belum tersedia, coba lagi.";
     },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
   };
-  window.onCity=function(){$("nearlist").textContent="";if(map)map.setView(CITIES[city].pusat,13)};
+  function clearRef(){if(me&&map)map.removeLayer(me);me=null;mine=null;$("nearlist").textContent="";$("unpin").hidden=true}
+  function setMode(v){pinMode=v;$("drop").setAttribute("aria-pressed",v);$("drop").textContent=v?"📌 Ketuk peta…":"📌 Taruh pin"}
+  function setRef(pt,name,marker,zoom){
+    clearRef();mine=pt;refName=name;me=marker.addTo(map);$("unpin").hidden=false;
+    if(zoom)map.setView(pt,zoom);list();
+  }
+  function setPin(pt,name,zoom){
+    var m=L.marker(pt,{draggable:true,zIndexOffset:1000,icon:L.divIcon({className:"",iconSize:[32,32],iconAnchor:[6,30],html:'<div class="mypin">📌</div>'})});
+    m.on("dragend",function(){var q=m.getLatLng();mine=[q.lat,q.lng];refName="pin";list()});
+    setMode(false);setRef(pt,name||"pin",m,zoom);
+  }
+  $("drop").onclick=function(){setMode(!pinMode)};
+  $("unpin").onclick=clearRef;
+  function item(box,title,sub,fn){var b=el("button","",title);b.type="button";b.appendChild(el("small","",sub));b.onclick=function(){box.textContent="";fn()};box.appendChild(b)}
+  $("locf").onsubmit=function(e){
+    e.preventDefault();
+    var q=$("loc").value.trim(),box=$("locres");box.textContent="";
+    if(!q||!map)return;
+    $("loc").blur();
+    D.filter(function(p){return GEO[p[1]]&&p[1].toLowerCase().indexOf(q.toLowerCase())>-1}).slice(0,5).forEach(function(p){
+      item(box,p[1],"Ada di daftar · "+CATS[p[0]],function(){setPin([GEO[p[1]][0],GEO[p[1]][1]],p[1],16)});
+    });
+    var wait=el("p","minfo","Mencari lokasi…");box.appendChild(wait);
+    var c=CITIES[city].pusat,base="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=id&accept-language=id&viewbox="+[c[1]-0.25,c[0]+0.25,c[1]+0.25,c[0]-0.25].join(",")+"&q="+encodeURIComponent(q);
+    var get=function(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})};
+    get(base+"&bounded=1").then(function(r){return r.length?r:get(base)}).then(function(r){
+      if($("loc").value.trim()!==q)return;
+      wait.remove();
+      r.forEach(function(x){
+        var name=x.name||x.display_name.split(",")[0];
+        item(box,name,x.display_name,function(){setPin([+x.lat,+x.lon],name,15)});
+      });
+      if(!box.children.length)box.appendChild(el("p","minfo","Tidak ketemu. Coba kata lain, atau pakai 📌 Taruh pin."));
+    }).catch(function(){wait.textContent="Pencarian lokasi gagal. Cek internet, atau pakai 📌 Taruh pin."});
+  };
+  window.onCity=function(){clearRef();setMode(false);$("locres").textContent="";$("loc").value="";if(map)map.setView(CITIES[city].pusat,13)};
   var orig=window.render;
   window.render=function(){orig.apply(this,arguments);if(document.body.classList.contains("map"))draw()};
   $("q").oninput=function(e){term=e.target.value.trim().toLowerCase();render()};$("qm").oninput=function(e){menuTerm=e.target.value.trim().toLowerCase();render()};
