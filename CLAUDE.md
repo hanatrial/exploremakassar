@@ -37,3 +37,4 @@ Di atas itu, tanya dulu.
 - Kategori `f` (Fine dining) dipakai di Semarang. Tempat yang ulasannya menyebut babi (mis. Mensa, Stoneaged) jangan dimasukkan.
 - Minuman non-kopi: hanya matcha polos (latte/ceremonial), milk tea dan sejenisnya (earl grey milk tea, oolong, teh tarik, thai tea). Jangan matcha rasa lain, cokelat, teh biasa, sarabba/wedang, susu/soda/jus. Es dessert (pisang ijo, es teler, durian) boleh.
 - Urutan sumber menu (termasuk pengganti): Threads dulu; kalau tidak ada, baru ulasan Google Maps.
+- Pemilik tidak suka Mont Blanc: jangan pernah dicantumkan.
