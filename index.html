@@ -75,6 +75,8 @@ body.map #list,body.map .foot,body.map #trash{display:none}
 .pin.seen{filter:grayscale(1);opacity:.55}
 .visit{display:flex;align-items:center;gap:8px;margin:6px 0;padding:6px 0;font-weight:600;cursor:pointer}
 .visit input{width:22px;height:22px;margin:0;accent-color:#0f766e}
+.chips.tags{margin-top:6px}
+.chips.tags button{font-size:13px;padding:4px 10px}
 </style>
 </head>
 <body>
@@ -83,8 +85,9 @@ body.map #list,body.map .foot,body.map #trash{display:none}
 <h1>Checklist Makassar</h1>
 <p class="count" id="count"></p>
 <div class="bar"><i id="fill"></i></div>
-<input type="search" id="q" placeholder="Cari nama tempat" aria-label="Cari nama tempat">
+<input type="search" id="q" placeholder="Cari nama atau catatan" aria-label="Cari nama tempat">
 <div class="chips" id="chips"></div>
+<div class="chips tags" id="tags" aria-label="Filter catatan"></div>
 </div></header>
 <main><div class="wrap">
 <div id="mapbox">
@@ -496,13 +499,29 @@ function url(p){
   return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s).replace(/%20/g,"+");
 }
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var tag="",TAGS=[["WFC",/WFC|buat kerja|dipakai kerja|wifi|colokan/i],["Buka pagi",/Buka 0[5-7]|sarapan|breakfast/i],["Buka malam",/24 jam|[-–](2[3-4]|0[0-3])[.:]\d\d/i],
+  ["Murah",/murah|terjangkau|ribuan/i],["Ramen",/ramen/i],["Bakso & mie",/bakso|\bmie?\b|nyuknyang|pangsit|bakmi/i],["Coto & sop",/coto|konro|pallubasa|\bsop\b/i],
+  ["Seafood",/seafood|ikan/i],["Nasi",/\bnasi\b/i],["Roti & kue",/roti|bakery|donat|cake|\bkue\b/i],["Dari Threads",/threads/i]];
+function hit(p){var t=p[1]+" "+(NOTES[p[1]]||"");if(term&&t.toLowerCase().indexOf(term)<0)return false;
+  return !tag||TAGS.some(function(x){return x[0]===tag&&x[1].test(t)})}
+function renderTags(){
+  var el0=document.getElementById("tags");var sl=el0.scrollLeft;el0.textContent="";
+  TAGS.forEach(function(x){
+    var c=D.filter(function(p){return (f==="all"||p[0]===f)&&x[1].test(p[1]+" "+(NOTES[p[1]]||""))}).length;
+    if(!c&&tag!==x[0])return;
+    var b=el("button","",x[0]+" "+c);b.setAttribute("aria-pressed",tag===x[0]);
+    b.onclick=function(){tag=tag===x[0]?"":x[0];render()};el0.appendChild(b);
+  });
+  el0.scrollLeft=sl;
+}
 function render(){
+  renderTags();
   var list=document.getElementById("list");list.textContent="";
   var n=0,shown=0;
   ["k","m","d","x"].forEach(function(c){
     if(c!=="x"&&f!=="all"&&f!==c)return;
     var rows=D.filter(function(p){
-      return (c==="x"?(!hide&&(f==="all"||p[0]===f)&&done.has(p[1])):(p[0]===c&&!done.has(p[1])))&&p[1].toLowerCase().indexOf(term)>-1;
+      return (c==="x"?(!hide&&(f==="all"||p[0]===f)&&done.has(p[1])):(p[0]===c&&!done.has(p[1])))&&hit(p);
     });
     if(!rows.length)return;
     var h=el("h2","",(c==="x"?"Sudah dikunjungi":CATS[c])+" ");h.appendChild(el("span","","("+rows.length+")"));list.appendChild(h);
@@ -529,7 +548,7 @@ function render(){
       if(openN===p[1]){var nt=el("div","note",NOTES[p[1]]||"Belum ada catatan untuk tempat ini.");list.appendChild(nt)}
     });
   });
-  if(!shown)list.appendChild(el("p","empty",hide&&!term&&f==="all"?"Semua sudah dikunjungi.":"Tidak ada tempat yang cocok."));
+  if(!shown)list.appendChild(el("p","empty",hide&&!term&&!tag&&f==="all"?"Semua sudah dikunjungi.":"Tidak ada tempat yang cocok."));
   var v=D.filter(function(p){return done.has(p[1])}).length;
   document.getElementById("count").textContent=v+" dari "+D.length+" sudah dikunjungi";
   var rs=document.getElementById("restore");rs.textContent=(showT?"Tutup daftar dihapus":"Lihat yang dihapus")+" ("+trashList().length+")";renderTrash();
@@ -567,7 +586,7 @@ function parsePos(t){
 (function(){
   var COL={k:"#0f766e",m:"#d9480f",d:"#c2255c"},map,layer,me,mine,marks={},fitted=false;
   var $=function(i){return document.getElementById(i)};
-  function visible(){return D.filter(function(p){return GEO[p[1]]&&(f==="all"||p[0]===f)&&p[1].toLowerCase().indexOf(term)>-1&&!(hide&&done.has(p[1]))})}
+  function visible(){return D.filter(function(p){return GEO[p[1]]&&(f==="all"||p[0]===f)&&hit(p)&&!(hide&&done.has(p[1]))})}
   function popup(p){
     var g=GEO[p[1]],d=el("div");
     d.appendChild(el("b","",p[1]));
