@@ -1,0 +1,30 @@
+# Checklist Makassar
+
+PWA satu halaman (`index.html`), tayang lewat GitHub Pages dari `main`.
+Pemilik menulis dalam bahasa Indonesia santai; jawab singkat dalam bahasa Indonesia.
+
+## Kalau pemilik mengirim link Google Maps
+
+1. Buka link untuk mendapat nama, alamat, dan koordinat (`!3d..!4d..` di URL).
+2. Belum ada di daftar: tambahkan. Sudah ada: perbarui link, alamat, titik. Jangan buat entri ganda.
+3. Kategori: `k` Kopi, `m` Makan, `d` Dessert. Ikuti kalau pemilik menyebutnya.
+4. Isi catatan menu (lihat di bawah).
+5. Naikkan versi cache di `sw.js`, commit, push ke `main`, lapor singkat.
+
+## Catatan menu (`NOTES`)
+
+- Hanya nama menu spesifik yang direkomendasikan, maksimal 5, daftar bernomor (`1. ...` per baris).
+  Contoh: "Nasi brisket sayur ubi", bukan "Nasi". Tanpa info jam buka, WFC, harga.
+- Sumber: ulasan Google Maps tempat di link itu; kalau kurang, Threads atau TikTok dengan kata "Makassar".
+- Catatan yang ditulis pemilik diberi `* ` di baris atas dan tidak dihitung dalam 5 menu.
+- Kalau menunya tidak ketemu, bilang; jangan menebak.
+
+## Biaya Panggil.net
+
+Boleh dipakai otomatis tanpa tanya untuk tempat baru, maksimal Rp50 per kiriman.
+Di atas itu, tanya dulu.
+
+## Data
+
+- Tempat: `ALL` = `[kategori, nama, alamat, nama_cari, link]`; titik: `GEO[nama] = [lat, lon, 1 kalau perkiraan]`.
+- Centang dan daftar hapus tersimpan di Firestore per nama tempat. Kalau ganti nama, pindahkan centangnya.
