@@ -503,11 +503,11 @@ var tag="",TAGS=[["WFC",/WFC|buat kerja|dipakai kerja|wifi|colokan/i],["Buka pag
   ["Murah",/murah|terjangkau|ribuan/i],["Ramen",/ramen/i],["Bakso & mie",/bakso|\bmie?\b|nyuknyang|pangsit|bakmi/i],["Coto & sop",/coto|konro|pallubasa|\bsop\b/i],
   ["Seafood",/seafood|ikan/i],["Nasi",/\bnasi\b/i],["Roti & kue",/roti|bakery|donat|cake|\bkue\b/i],["Dari Threads",/threads/i]];
 function hit(p){var t=p[1]+" "+(NOTES[p[1]]||"");if(term&&t.toLowerCase().indexOf(term)<0)return false;
-  return !tag||TAGS.some(function(x){return x[0]===tag&&x[1].test(t)})}
+  return !tag||TAGS.some(function(x){return x[0]===tag&&x[1].test(t.replace(/(kurang|tidak) cocok buat kerja/i,""))})}
 function renderTags(){
   var el0=document.getElementById("tags");var sl=el0.scrollLeft;el0.textContent="";
   TAGS.forEach(function(x){
-    var c=D.filter(function(p){return (f==="all"||p[0]===f)&&x[1].test(p[1]+" "+(NOTES[p[1]]||""))}).length;
+    var c=D.filter(function(p){return (f==="all"||p[0]===f)&&x[1].test((p[1]+" "+(NOTES[p[1]]||"")).replace(/(kurang|tidak) cocok buat kerja/i,""))}).length;
     if(!c&&tag!==x[0])return;
     var b=el("button","",x[0]+" "+c);b.setAttribute("aria-pressed",tag===x[0]);
     b.onclick=function(){tag=tag===x[0]?"":x[0];render()};el0.appendChild(b);
