@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Checklist Makassar</title>
+<title>Checklist Kuliner</title>
 <meta name="theme-color" content="#0f766e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Makassar"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kuliner"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&display=swap">
 <style>
 :root{--bg:#f2f6f5;--surface:#fff;--fg:#14232a;--muted:#5d7078;--line:#d9e3e1;--acc:#0f766e;--accfg:#fff;color-scheme:light;
@@ -77,12 +77,15 @@ body.map #list,body.map .foot,body.map #trash{display:none}
 .visit input{width:22px;height:22px;margin:0;accent-color:#0f766e}
 #qm{margin-top:-2px}
 .note,.menu{white-space:pre-line}
+.chips.cities{margin:6px 0}
+.chips.cities button{font-weight:700;font-size:15px;padding:7px 16px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <button id="mapbtn" type="button" aria-pressed="false">🗺️ Peta</button>
-<h1>Checklist Makassar</h1>
+<h1>Checklist Kuliner</h1>
+<div class="chips cities" id="cities" aria-label="Pilih kota"></div>
 <p class="count" id="count"></p>
 <div class="bar"><i id="fill"></i></div>
 <input type="search" id="q" placeholder="Cari nama tempat" aria-label="Cari nama tempat">
@@ -258,11 +261,46 @@ var ALL=[
 ["m", "Ketoprak", "Jl. Ance Daeng Ngoyo", "", "https://maps.app.goo.gl/fRDdAdCd9S5GAfM57"],
 ["k", "Kopi Konijiwa", "Jl. Sultan Hasanuddin", "", "https://maps.app.goo.gl/RpQFA7MuioHVg14Q8"],
 ["m", "Tsuka Ramen", "Jl. DR. Ratulangi No.120", "", "https://maps.app.goo.gl/GD98x9H6vB6pWwt69"],
-["m", "Haraku Ramen", "Trans Studio Mall, Jl. Metro Tanjung Bunga", "", "https://maps.app.goo.gl/jteJEdr99Xbj98JJ8"]
+["m", "Haraku Ramen", "Trans Studio Mall, Jl. Metro Tanjung Bunga", "", "https://maps.app.goo.gl/jteJEdr99Xbj98JJ8"],
+["k", "Ruaji Space", "Jl. Toddopuli 10 No.42", "", "https://maps.app.goo.gl/4wndoL86P5bGqnaC6"],
+["m", "Nasi Gandul Pak Memet", "Jalan Dokter Cipto No.12", "", "https://maps.google.com/?cid=1955817078053644362"],
+["m", "Nasi Ayam Bu Pini", "Gg. Pinggir No.75", "", "https://maps.google.com/?cid=3075392981334182457"],
+["m", "Gudeg Koyor Mbak Tum", "Jl. Mataram", "", "https://maps.google.com/?cid=1924710647870473819"],
+["m", "Nasi Ayam Bu Nyoto", "2C3J+GVR, Jl. MT. Haryono", "", "https://maps.google.com/?cid=8737398952379629837"],
+["m", "Soto Selan", "Jl. Depok No.36D", "", "https://maps.google.com/?cid=17861318532854286451"],
+["m", "Nasi Pindang Gajahmada", "Jl. MH Thamrin No.40", "", "https://maps.google.com/?cid=2414252022501973169"],
+["m", "Asem-Asem Koh Liem", "Jl. D.I. Panjaitan No.35", "", "https://maps.google.com/?cid=11528788370941989615"],
+["m", "Lunpia Cik Me Me", "Jl. Gajahmada No.107", "", "https://maps.google.com/?cid=2621327540304103076"],
+["m", "Lunpia Gang Lombok", "Jl. Inspeksi No.11", "", "https://maps.google.com/?cid=10199823737339595803"],
+["m", "Mie Kopyok Pak Dhuwur", "Jl. Tanjung No.18A", "", "https://maps.google.com/?cid=1448776846433853465"],
+["m", "Ayam Panggang Mbah Dinem", "Jl. Pandanaran 1 No.32", "", "https://maps.google.com/?cid=11862029166758919931"],
+["m", "Soto Mbak Lin", "Jalan Kyai Haji Ahmad Dahlan No.mor 15", "", "https://maps.google.com/?cid=8110747655103155461"],
+["m", "Ayam Goreng Pakne Heksa", "Jl. Sidorejo No.2", "", "https://maps.google.com/?cid=1719101400150071379"],
+["m", "Soto Ayam Pak Wito Dargo", "Jl. Madukoro Raya No.6-8", "", "https://maps.google.com/?cid=12858366680736894166"],
+["m", "Nasi Goreng Babat Bahagia", "2CFF+VHH, Jl. K.H. Wahid Hasyim", "", "https://maps.google.com/?cid=3890205950359556703"],
+["m", "Gulai Bustaman Pak Sabar", "2CMG+3W5", "", "https://maps.google.com/?cid=952697479782903711"],
+["m", "Nasi Ayam Bu Wido", "2C8C+MWM, Jl. Melati Selatan", "", "https://maps.google.com/?cid=6426896167239679671"],
+["m", "Ayam Kampung Mas Budi", "Jl. RA. Kartini No.9", "", "https://maps.google.com/?cid=721038861208474676"],
+["m", "Sego Bancakan Pawonesimbah", "JI, Jl. Letjen Suprapto No.22", "", "https://maps.google.com/?cid=14114443891423740483"],
+["m", "Gudeg Abimanyu", "Jl. Abimanyu VII No.6", "", "https://maps.google.com/?cid=12665575816116296866"],
+["k", "Anak Panah Kopi", "Jl. Gajahmada No.91", "", "https://maps.google.com/?cid=4502980034475848381"],
+["k", "Kopi Kemenangan", "Jl. Abimanyu Raya No.23", "", "https://maps.google.com/?cid=14012050142254102144"],
+["k", "Antarakata Coffee", "Jl. Ahmad Yani No.162", "", "https://maps.google.com/?cid=15633700156584231130"],
+["k", "Steam & Brew", "Jl. Depok No.36 A", "", "https://maps.google.com/?cid=8792330385193054273"],
+["k", "Folkafe Setiabudi", "Jl. Setia Budi No.79, RT.002/RW.009", "", "https://maps.google.com/?cid=16511218297442549484"],
+["k", "Panna Coffee", "Jl. Permata Hijau Jl. Pd. Hasanudin No.AA 14", "", "https://maps.google.com/?cid=18307450997190391406"],
+["k", "Ahead Coffee", "Jl. Telaga Bodas Raya No.19", "", "https://maps.google.com/?cid=502116828663366012"],
+["k", "Blue Doors", "Jl. Mayjend Sutoyo No.33", "", "https://maps.google.com/?cid=5337450085174084165"],
+["k", "Eastman Coffee House", "Jl. Ahmad Yani No.140", "", "https://maps.google.com/?cid=8880098728749169114"],
+["k", "ARAH Coffee Kota Lama", "Kota Lama", "", "https://maps.google.com/?cid=16718129351806814833"]
 ];
 var GKEY="makassar-removed-v1",gone=new Set(),D=[],armedDel="";
 try{gone=new Set(JSON.parse(localStorage.getItem(GKEY)||"[]"))}catch(e){}
-function refresh(){D=ALL.filter(function(p){return !gone.has(p[1])})}
+var SMG=new Set(["Nasi Gandul Pak Memet", "Nasi Ayam Bu Pini", "Gudeg Koyor Mbak Tum", "Nasi Ayam Bu Nyoto", "Soto Selan", "Nasi Pindang Gajahmada", "Asem-Asem Koh Liem", "Lunpia Cik Me Me", "Lunpia Gang Lombok", "Mie Kopyok Pak Dhuwur", "Ayam Panggang Mbah Dinem", "Soto Mbak Lin", "Ayam Goreng Pakne Heksa", "Soto Ayam Pak Wito Dargo", "Nasi Goreng Babat Bahagia", "Gulai Bustaman Pak Sabar", "Nasi Ayam Bu Wido", "Ayam Kampung Mas Budi", "Sego Bancakan Pawonesimbah", "Gudeg Abimanyu", "Anak Panah Kopi", "Kopi Kemenangan", "Antarakata Coffee", "Steam & Brew", "Folkafe Setiabudi", "Panna Coffee", "Ahead Coffee", "Blue Doors", "Eastman Coffee House", "ARAH Coffee Kota Lama"]);
+var CITIES={mks:{nama:"Makassar",pusat:[-5.147,119.432]},smg:{nama:"Semarang",pusat:[-6.99,110.42]}},CKEY="kuliner-city-v1",city="mks";
+try{if(CITIES[localStorage.getItem(CKEY)])city=localStorage.getItem(CKEY)}catch(e){}
+function cityOf(p){return SMG.has(p[1])?"smg":"mks"}
+function refresh(){D=ALL.filter(function(p){return !gone.has(p[1])&&cityOf(p)===city})}
 function saveGone(){try{localStorage.setItem(GKEY,JSON.stringify(Array.from(gone)))}catch(e){}}
 refresh();
 var REM=[],REMOLD=[["k","Institut Kopi","Jl. Topaz Raya Masale"],["k","Squid Coffee","Jl. Topaz Raya No.3"],["k","Recap Coffee","Jl. Sungai Saddang Lama No.96"],["k","Alternative Coffee & Space 2.0","Jl. Mapala Raya"],["k","Warkop Azzahrah BTP","Tamalanrea"],["k","Base Coffee","Jl. Perintis Kemerdekaan KM.11"],["k","BARCOFFEE","Jl. Toddopuli 10"],["k","Warkop Telco","Jl. Racing Centre"],["k","Rumah Kecil","Lorong 100 Antang"],["k","QINAWA Coffee","Jl. Berua Raya"],["k","R57 Coffee","Lamaddukelleng"],["k","DELMOE","Abdurrahman Basalamah"],["k","Maka Coffee","Jl. Perintis Kemerdekaan KM 17"],["k","Senara Coffee & Kitchen","Jl. Onta Baru","Senara Coffee Kitchen"],["k","UPNORMAL Perintis","Jl. Perintis Kemerdekaan","UPNORMAL"],["k","Numericca29","Jl. Botolempangan No.29"],
@@ -272,7 +310,7 @@ var RKEY="makassar-restored-v1",rest=new Set(),showT=false;
 try{rest=new Set(JSON.parse(localStorage.getItem(RKEY)||"[]"))}catch(e){}
 function saveRest(){try{localStorage.setItem(RKEY,JSON.stringify(Array.from(rest)))}catch(e){}}
 REM.forEach(function(p){if(rest.has(p[1]))ALL.push(p)});refresh();
-function trashList(){return ALL.filter(function(p){return gone.has(p[1])}).concat(REM.filter(function(p){return !rest.has(p[1])}))}
+function trashList(){return ALL.filter(function(p){return gone.has(p[1])}).concat(REM.filter(function(p){return !rest.has(p[1])})).filter(function(p){return cityOf(p)===city})}
 function renderTrash(){
   var t=document.getElementById("trash");t.textContent="";
   if(!showT)return;
@@ -451,7 +489,38 @@ var openN="",NOTES={
 "Ketoprak":"1. Ketoprak",
 "TwoThrds Coffee":"1. Pink L.O.V.E\n2. TwoThrds Latte\n3. Grilled Chicken Fried Rice\n4. Butter croissant\n5. Cranberry cheese bread",
 "RM 888 Wu Mala Tang":"1. Mala tang",
-"MESA":"1. Matcha lotus"
+"MESA":"1. Matcha lotus",
+"Ruaji Space":"1. Matcha cheese\n2. Kopi Ruaji\n3. Peach cano\n4. Pisang goreng mentega\n5. Explode sparkling",
+"Nasi Gandul Pak Memet":"1. Nasi gandul daging\n2. Nasi gandul paru\n3. Nasi gandul lidah\n4. Perkedel\n5. Tempe goreng",
+"Nasi Ayam Bu Pini":"1. Nasi ayam\n2. Sate jeroan\n3. Sate kerang\n4. Tahu tempe bacem",
+"Gudeg Koyor Mbak Tum":"1. Gudeg koyor\n2. Opor ayam\n3. Telur\n4. Krecek",
+"Nasi Ayam Bu Nyoto":"1. Nasi ayam\n2. Sate usus\n3. Sate hati\n4. Sate telur puyuh",
+"Soto Selan":"1. Soto ayam\n2. Tempe goreng\n3. Perkedel\n4. Sate kerang\n5. Sate ayam",
+"Nasi Pindang Gajahmada":"1. Nasi pindang daging\n2. Soto sapi\n3. Telur bacem\n4. Tempe goreng\n5. Babat",
+"Asem-Asem Koh Liem":"1. Asem-asem daging\n2. Perkedel jagung\n3. Bistik",
+"Lunpia Cik Me Me":"1. Lunpia goreng\n2. Lunpia basah\n3. Lunpia kepiting\n4. Lunpia ikan",
+"Lunpia Gang Lombok":"1. Lunpia goreng\n2. Lunpia basah\n3. Es krim",
+"Mie Kopyok Pak Dhuwur":"1. Mie kopyok\n2. Teh panas",
+"Ayam Panggang Mbah Dinem":"1. Ayam panggang manis pedas\n2. Ayam panggang gurih\n3. Telur\n4. Sambal bawang\n5. Wedang uwuh",
+"Soto Mbak Lin":"1. Soto ayam Kudus\n2. Paru goreng\n3. Perkedel\n4. Sate kerang\n5. Sate telur",
+"Ayam Goreng Pakne Heksa":"1. Ayam goreng\n2. Udang goreng\n3. Gurame goreng\n4. Sambal super pedas\n5. Bebek goreng",
+"Soto Ayam Pak Wito Dargo":"1. Soto ayam\n2. Sate ayam\n3. Perkedel\n4. Tempe goreng\n5. Wedang",
+"Nasi Goreng Babat Bahagia":"1. Nasi goreng babat\n2. Babat gongso\n3. Nasi goreng iso",
+"Gulai Bustaman Pak Sabar":"1. Gulai kambing\n2. Tempe",
+"Nasi Ayam Bu Wido":"1. Nasi ayam\n2. Sate telur puyuh\n3. Sate usus\n4. Sate ati ampela\n5. Tahu bacem",
+"Ayam Kampung Mas Budi":"1. Ayam kampung goreng\n2. Bebek goreng\n3. Burung malon goreng",
+"Sego Bancakan Pawonesimbah":"1. Koyor\n2. Sate paru\n3. Tempe kukus\n4. Nasi liwet\n5. Es gula asem",
+"Gudeg Abimanyu":"1. Gudeg koyor\n2. Nasi gudeg ayam\n3. Krecek",
+"Anak Panah Kopi":"1. Kopi Susu Maling\n2. Butter cloud coffee\n3. Caramel latte\n4. Flat white\n5. Pizza margherita",
+"Kopi Kemenangan":"1. Gomer nira\n2. Caramel macchiato\n3. Kopi susu",
+"Antarakata Coffee":"1. Dirty latte\n2. Mont Blanc\n3. Sapi asap daun jeruk\n4. Omurice\n5. Ayam goreng ketumbar",
+"Steam & Brew":"1. Dirty latte\n2. Finnest latte\n3. Salt bread\n4. West Java Kamojang",
+"Folkafe Setiabudi":"1. Pumpkin spiced latte\n2. Flat white\n3. Cheesecake\n4. Spring roll",
+"Panna Coffee":"1. Hot filter Pisang Susu\n2. Ice filter Ethiopia",
+"Ahead Coffee":"1. Fine latte\n2. Hazelnut praline\n3. Cereal latte\n4. Babka cranberry cheese\n5. Matcha jasmine",
+"Blue Doors":"1. White Velvet Latte\n2. Magic iced coffee\n3. Manual brew\n4. Pastry",
+"Eastman Coffee House":"1. Dirty latte\n2. Soto betawi\n3. Raspberry pistachio\n4. Pancake",
+"ARAH Coffee Kota Lama":"1. Kopi Coco\n2. Hydro Coco\n3. Pandan coffee\n4. Butterscotch coffee\n5. Croissant"
 };
 var done=new Set();
 try{done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
@@ -465,7 +534,17 @@ function url(p){
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var menuTerm="";
 function hit(p){return p[1].toLowerCase().indexOf(term)>-1&&(!menuTerm||(NOTES[p[1]]||"").toLowerCase().indexOf(menuTerm)>-1)}
+function renderCities(){
+  var c=document.getElementById("cities");c.textContent="";
+  Object.keys(CITIES).forEach(function(k){
+    var n=ALL.filter(function(p){return !gone.has(p[1])&&cityOf(p)===k}).length;
+    var b=el("button","",CITIES[k].nama+" "+n);b.setAttribute("aria-pressed",city===k);
+    b.onclick=function(){if(city===k)return;city=k;f="all";openN="";try{localStorage.setItem(CKEY,k)}catch(e){}refresh();if(window.onCity)window.onCity();render()};
+    c.appendChild(b);
+  });
+}
 function render(){
+  renderCities();
   var list=document.getElementById("list");list.textContent="";
   var n=0,shown=0;
   ["k","m","d","x"].forEach(function(c){
@@ -517,10 +596,10 @@ document.getElementById("restore").onclick=function(){showT=!showT;render()};
 var rb=document.getElementById("reset");
 rb.onclick=function(){
   if(!armed){armed=true;rb.textContent="Yakin? Tap lagi";setTimeout(function(){armed=false;rb.textContent="Reset centang"},3000);return}
-  done=new Set();save();armed=false;rb.textContent="Reset centang";render();
+  D.forEach(function(p){done.delete(p[1])});save();armed=false;rb.textContent="Reset centang";render();
 };
 render();
-var GEO={"Warung Kopi Phoenam":[-5.131792,119.407442,0],"Bandar Tuna":[-5.121543,119.40984,0],"Pangsit Mie Palu":[-5.142362,119.420305,0],"Ayam Goreng Sulawesi Ibu Tini":[-5.133787,119.41511,0],"RM Paotere":[-5.112129,119.419371,0],"La Piccola Italy":[-5.148053,119.410863,0],"Bakso Lumayan":[-5.12929,119.411386,0],"Warung Laota":[-5.147783,119.411266,0],"Sop Konro Bawakaraeng":[-5.134706,119.422186,0],"Grind & Pull":[-5.151369,119.414372,0],"Warung Ikan Bakar Rica-rica Ala’":[-5.139405,119.408949,0],"Sop Konro & Iga Bakar Karebosi":[-5.13443,119.41516,0],"Pallubasa Serigala":[-5.159359,119.421289,0],"Kios Semarang":[-5.139778,119.406436,0],"Mie Ayam BTP":[-5.132544,119.501728,0],"TAB Slow Bar Coffee":[-5.149493,119.475318,0],"Toko Kopi Oma - Post Cantoor":[-5.16394,119.434966,0],"Kaori Coffee BTP":[-5.132216,119.500616,0],"Sugiban Cafe":[-5.149447,119.435779,0],"Kopi Ujung":[-5.137336,119.406001,0],"Kedai Lawas":[-5.139568,119.407906,0],"Noice Coffee Roaster":[-5.137236,119.40531,0],"WIRSKOPI":[-5.137232,119.407248,0],"Yield":[-5.15864,119.423105,0],"Kahii Cafe & Resto":[-5.142989,119.412556,0],"Rouna Coffee":[-5.147053,119.412072,0],"Houslatte Hasanuddin":[-5.139557,119.41023,0],"Man of Culture":[-5.153348,119.423321,0],"Goffee Espresso & Toast":[-5.162882,119.444495,0],"Drip and Dough":[-5.122776,119.414645,0],"Karna Kissaten":[-5.163924,119.435001,0],"Microlab Coffee":[-5.158011,119.419823,0],"Maku Coffee Bar":[-5.165273,119.432501,0],"Omaha Coffee":[-5.16435,119.439976,0],"Kinawa Coffee & Roastery":[-5.149631,119.43533,0],"Sanang Space":[-5.149199,119.412927,0],"Kopi Api Coffee Roasters":[-5.161701,119.449583,0],"TwoThrds Coffee":[-5.141109,119.412182,0],"Kisera Coffee":[-5.181208,119.441216,0],"Maka Coffee Pettarani":[-5.164118,119.434845,0],"Umbra Coffee & Roastery":[-5.156399,119.421032,0],"Djournal Coffee Mall Ratu Indah":[-5.153315,119.417591,0],"Okoni Coffee and Eatery":[-5.144153,119.412693,0],"Potokoffie Signature":[-5.148493,119.415028,0],"Trek Coffee":[-5.158369,119.442373,0],"Postropis Coffee & Space":[-5.132992,119.43327,0],"MCH Coffee Shop Faisal":[-5.165168,119.431164,0],"Rabica Coffee Bar":[-5.182745,119.446078,0],"BlackChair Coffee (Jl. Macan)":[-5.160383,119.419894,0],"SULA Kedua by Man of Culture":[-5.142367,119.412425,0],"SEIKA RSVP":[-5.163948,119.416043,0],"Kedai Papa Onny":[-5.162913,119.440334,0],"Coto Nusantara":[-5.12871,119.407446,0],"GHRILL":[-5.13941,119.412489,0],"Bakmie Ayo":[-5.144126,119.45331,0],"EIGHTEEN Eatery":[-5.15163,119.421634,0],"Punala":[-5.151778,119.434198,0],"Sate Uzia":[-5.139897,119.410376,0],"Sate Ayam (di Bank BCA Tentara Pelajar)":[-5.122236,119.413995,0],"Aroma Coto Gagak":[-5.160831,119.411456,0],"Bakso Ian Bambapuang":[-5.138449,119.420578,0],"Bakso LUMING":[-5.141056,119.420817,0],"Bakso Mutiara":[-5.155131,119.413501,0],"Bakso Cez":[-5.157029,119.42028,0],"Kangen Bakso":[-5.142118,119.420862,0],"Bakso Ibu Perintis":[-5.140817,119.486882,0],"Bakso Kriwil Paccerakkang":[-5.121196,119.522408,0],"Bakso Mas Hari 151":[-5.088079,119.528377,0],"1929 Mie":[-5.148778,119.412676,0],"Pangsit Idola":[-5.153872,119.44285,0],"Bakso Gepeng 88 x Hong Tang":[-5.152465,119.434083,0],"Rumah NaiNai":[-5.142488,119.418018,0],"Rumah Makan Tirta Sari":[-5.165998,119.41949,0],"Bakmi Mangkoek Ayam":[-5.156546,119.419871,0],"Pangsit Mie Loka":[-5.140226,119.409921,0],"Gohyong Botlem & Golden Bowl":[-5.139873,119.410079,0],"Bakso Anjas Kachak":[-5.141987,119.415629,0],"Pak Tjomot Latimojong":[-5.144903,119.421583,0],"MEIJI Sushi - Teppanyaki - Grill":[-5.141923,119.409067,0],"Ta Wan Trans Studio":[-5.158594,119.394657,0],"RM 888 Wu Mala Tang":[-5.160741,119.420658,0],"Kitchenette Trans Studio Makassar":[-5.161174,119.393968,0],"Brood Bakery":[-5.170755,119.42999,0],"Toko Roti Lesung Pipi":[-5.154737,119.415056,0],"Dast Deli":[-5.172231,119.426953,0],"CRAVY / Not So Fast Perintis":[-5.141203,119.481325,0],"Hooray Dessert":[-5.149985,119.414039,0],"Daje Toast":[-5.148637,119.449724,0],"Gustoso Gelato & Sorbet":[-5.12586,119.410046,0],"Psalm Bake & Brew":[-5.138773,119.405948,0],"Patala":[-5.149354,119.413176,0],"Baree Coffee":[-5.161799,119.44482,0],"Kedai Kopi Ko Beng":[-5.147247,119.410884,0],"Utata Space":[-5.168405,119.468292,0],"Kopi Ogud Pettarani":[-5.168303,119.433777,0],"Kapakata Coffee Roaster":[-5.146126,119.417797,0],"Walka Toko Kopi & Buku":[-5.162341,119.453373,0],"Srumpun Rasa":[-5.16274,119.505458,0],"Kopi Sena":[-5.160303,119.416965,0],"Kopi Teori":[-5.157261,119.419733,0],"Saku Bar IDN":[-5.147498,119.410906,0],"Warkop Peng Peng Signature":[-5.144332,119.420033,0],"Kopi Jagad":[-5.158854,119.420239,0],"Kopi Tup'ai":[-5.16129,119.419875,0],"GBScientist Cafe":[-5.146002,119.496412,0],"MESA":[-5.161627,119.418149,0],"Seev Coffee":[-5.165576,119.430383,0],"Okanta Coffee":[-5.139232,119.41338,0],"Sate Masemasea":[-5.130684,119.420896,0],"Teras Yama":[-5.146796,119.417172,0],"Cure ID":[-5.166664,119.440295,0],"Blackchair Coffee Nusantara":[-5.128241,119.407736,0],"No 5 Dining Room":[-5.152496,119.420974,0],"Guilty Pleasure Burger":[-5.168716,119.440197,0],"Ati Raja Restaurant":[-5.152224,119.419764,0],"Bakso Solo Sido Mampir Mas Heri":[-5.138504,119.408325,0],"TAKI boutique":[-5.149503,119.414502,0],"Negeri Sembilan Melayu Signature & Coffee":[-5.147603,119.395255,0],"Hamachi Sushi Ramen Resto":[-5.152198,119.41955,0],"Ryuma Ramen":[-5.153317,119.414911,0],"Ryuma Ramen Nipah Park":[-5.138117,119.450699,0],"Nosh Boulangerie":[-5.149473,119.398636,0],"The Foreign":[-5.144211,119.413749,0],"RM Nelayan":[-5.140777,119.407916,0],"Coto Daeng Tayang":[-5.139582,119.409887,0],"Bubur Ayam Bean":[-5.153594,119.4368875,0],"Muda Mudi":[-5.150877,119.421983,0],"Taichan Samping Benteng Rotterdam":[-5.135347,119.405062,0],"MOOVS Coffee Andi Djemma":[-5.166273,119.428404,0],"Halfhand":[-5.146636,119.409659,0],"Brewbrothers":[-5.133743,119.504902,0],"Taobun":[-5.160605,119.408833,0],"Marktrees":[-5.147126,119.416228,0],"Roket Roastery":[-5.143437,119.452889,0],"Sraya Kopi":[-5.156207,119.414771,0],"Cava":[-5.16049,119.428153,0],"Box Coffee":[-5.142071,119.414559,0],"Warung Makan Surabaya Mas Sugeng":[-5.137722,119.421627,0],"Ayam Goreng & Iga Bakar Kinanti":[-5.164986,119.42577,0],"Lontong Medan Kak Elly":[-5.158839,119.453498,0],"Coto Sederhana":[-5.112941,119.423362,0],"Kai Sushi":[-5.142055,119.411828,0],"Sushi Yatai":[-5.160969,119.421758,0],"Okinawa Sushi":[-5.159078,119.394099,0],"Siomay Ingus":[-5.146811,119.413775,0],"Ikan Bakar Mas Yoyo":[-5.131828,119.412035,0],"Bebek Bule":[-5.177154,119.448243,0],"Coto Amir Khan":[-5.11563,119.527513,0],"Nyuknyang Asia Timor":[-5.128804,119.410074,0],"Mie Awa":[-5.179607,119.440534,0],"Yoshimana Ramen Bar":[-5.148577,119.421246,0],"Skena Coffee":[-5.143547,119.452791,0],"Moko Burger":[-5.13992,119.407088,0],"Hakada Bubur Ayam":[-5.152222,119.414401,0],"Sederhana Ratulangi":[-5.16133,119.417611,0],"Ketoprak":[-5.153245,119.443016,0],"Kopi Konijiwa":[-5.140007,119.410388,0],"Tsuka Ramen":[-5.15934,119.416821,0],"Haraku Ramen":[-5.158787,119.394365,0]};  // nama -> [lat, lon, 1 = perkiraan (titik jalan)]
+var GEO={"Warung Kopi Phoenam":[-5.131792,119.407442,0],"Bandar Tuna":[-5.121543,119.40984,0],"Pangsit Mie Palu":[-5.142362,119.420305,0],"Ayam Goreng Sulawesi Ibu Tini":[-5.133787,119.41511,0],"RM Paotere":[-5.112129,119.419371,0],"La Piccola Italy":[-5.148053,119.410863,0],"Bakso Lumayan":[-5.12929,119.411386,0],"Warung Laota":[-5.147783,119.411266,0],"Sop Konro Bawakaraeng":[-5.134706,119.422186,0],"Grind & Pull":[-5.151369,119.414372,0],"Warung Ikan Bakar Rica-rica Ala’":[-5.139405,119.408949,0],"Sop Konro & Iga Bakar Karebosi":[-5.13443,119.41516,0],"Pallubasa Serigala":[-5.159359,119.421289,0],"Kios Semarang":[-5.139778,119.406436,0],"Mie Ayam BTP":[-5.132544,119.501728,0],"TAB Slow Bar Coffee":[-5.149493,119.475318,0],"Toko Kopi Oma - Post Cantoor":[-5.16394,119.434966,0],"Kaori Coffee BTP":[-5.132216,119.500616,0],"Sugiban Cafe":[-5.149447,119.435779,0],"Kopi Ujung":[-5.137336,119.406001,0],"Kedai Lawas":[-5.139568,119.407906,0],"Noice Coffee Roaster":[-5.137236,119.40531,0],"WIRSKOPI":[-5.137232,119.407248,0],"Yield":[-5.15864,119.423105,0],"Kahii Cafe & Resto":[-5.142989,119.412556,0],"Rouna Coffee":[-5.147053,119.412072,0],"Houslatte Hasanuddin":[-5.139557,119.41023,0],"Man of Culture":[-5.153348,119.423321,0],"Goffee Espresso & Toast":[-5.162882,119.444495,0],"Drip and Dough":[-5.122776,119.414645,0],"Karna Kissaten":[-5.163924,119.435001,0],"Microlab Coffee":[-5.158011,119.419823,0],"Maku Coffee Bar":[-5.165273,119.432501,0],"Omaha Coffee":[-5.16435,119.439976,0],"Kinawa Coffee & Roastery":[-5.149631,119.43533,0],"Sanang Space":[-5.149199,119.412927,0],"Kopi Api Coffee Roasters":[-5.161701,119.449583,0],"TwoThrds Coffee":[-5.141109,119.412182,0],"Kisera Coffee":[-5.181208,119.441216,0],"Maka Coffee Pettarani":[-5.164118,119.434845,0],"Umbra Coffee & Roastery":[-5.156399,119.421032,0],"Djournal Coffee Mall Ratu Indah":[-5.153315,119.417591,0],"Okoni Coffee and Eatery":[-5.144153,119.412693,0],"Potokoffie Signature":[-5.148493,119.415028,0],"Trek Coffee":[-5.158369,119.442373,0],"Postropis Coffee & Space":[-5.132992,119.43327,0],"MCH Coffee Shop Faisal":[-5.165168,119.431164,0],"Rabica Coffee Bar":[-5.182745,119.446078,0],"BlackChair Coffee (Jl. Macan)":[-5.160383,119.419894,0],"SULA Kedua by Man of Culture":[-5.142367,119.412425,0],"SEIKA RSVP":[-5.163948,119.416043,0],"Kedai Papa Onny":[-5.162913,119.440334,0],"Coto Nusantara":[-5.12871,119.407446,0],"GHRILL":[-5.13941,119.412489,0],"Bakmie Ayo":[-5.144126,119.45331,0],"EIGHTEEN Eatery":[-5.15163,119.421634,0],"Punala":[-5.151778,119.434198,0],"Sate Uzia":[-5.139897,119.410376,0],"Sate Ayam (di Bank BCA Tentara Pelajar)":[-5.122236,119.413995,0],"Aroma Coto Gagak":[-5.160831,119.411456,0],"Bakso Ian Bambapuang":[-5.138449,119.420578,0],"Bakso LUMING":[-5.141056,119.420817,0],"Bakso Mutiara":[-5.155131,119.413501,0],"Bakso Cez":[-5.157029,119.42028,0],"Kangen Bakso":[-5.142118,119.420862,0],"Bakso Ibu Perintis":[-5.140817,119.486882,0],"Bakso Kriwil Paccerakkang":[-5.121196,119.522408,0],"Bakso Mas Hari 151":[-5.088079,119.528377,0],"1929 Mie":[-5.148778,119.412676,0],"Pangsit Idola":[-5.153872,119.44285,0],"Bakso Gepeng 88 x Hong Tang":[-5.152465,119.434083,0],"Rumah NaiNai":[-5.142488,119.418018,0],"Rumah Makan Tirta Sari":[-5.165998,119.41949,0],"Bakmi Mangkoek Ayam":[-5.156546,119.419871,0],"Pangsit Mie Loka":[-5.140226,119.409921,0],"Gohyong Botlem & Golden Bowl":[-5.139873,119.410079,0],"Bakso Anjas Kachak":[-5.141987,119.415629,0],"Pak Tjomot Latimojong":[-5.144903,119.421583,0],"MEIJI Sushi - Teppanyaki - Grill":[-5.141923,119.409067,0],"Ta Wan Trans Studio":[-5.158594,119.394657,0],"RM 888 Wu Mala Tang":[-5.160741,119.420658,0],"Kitchenette Trans Studio Makassar":[-5.161174,119.393968,0],"Brood Bakery":[-5.170755,119.42999,0],"Toko Roti Lesung Pipi":[-5.154737,119.415056,0],"Dast Deli":[-5.172231,119.426953,0],"CRAVY / Not So Fast Perintis":[-5.141203,119.481325,0],"Hooray Dessert":[-5.149985,119.414039,0],"Daje Toast":[-5.148637,119.449724,0],"Gustoso Gelato & Sorbet":[-5.12586,119.410046,0],"Psalm Bake & Brew":[-5.138773,119.405948,0],"Patala":[-5.149354,119.413176,0],"Baree Coffee":[-5.161799,119.44482,0],"Kedai Kopi Ko Beng":[-5.147247,119.410884,0],"Utata Space":[-5.168405,119.468292,0],"Kopi Ogud Pettarani":[-5.168303,119.433777,0],"Kapakata Coffee Roaster":[-5.146126,119.417797,0],"Walka Toko Kopi & Buku":[-5.162341,119.453373,0],"Srumpun Rasa":[-5.16274,119.505458,0],"Kopi Sena":[-5.160303,119.416965,0],"Kopi Teori":[-5.157261,119.419733,0],"Saku Bar IDN":[-5.147498,119.410906,0],"Warkop Peng Peng Signature":[-5.144332,119.420033,0],"Kopi Jagad":[-5.158854,119.420239,0],"Kopi Tup'ai":[-5.16129,119.419875,0],"GBScientist Cafe":[-5.146002,119.496412,0],"MESA":[-5.161627,119.418149,0],"Seev Coffee":[-5.165576,119.430383,0],"Okanta Coffee":[-5.139232,119.41338,0],"Sate Masemasea":[-5.130684,119.420896,0],"Teras Yama":[-5.146796,119.417172,0],"Cure ID":[-5.166664,119.440295,0],"Blackchair Coffee Nusantara":[-5.128241,119.407736,0],"No 5 Dining Room":[-5.152496,119.420974,0],"Guilty Pleasure Burger":[-5.168716,119.440197,0],"Ati Raja Restaurant":[-5.152224,119.419764,0],"Bakso Solo Sido Mampir Mas Heri":[-5.138504,119.408325,0],"TAKI boutique":[-5.149503,119.414502,0],"Negeri Sembilan Melayu Signature & Coffee":[-5.147603,119.395255,0],"Hamachi Sushi Ramen Resto":[-5.152198,119.41955,0],"Ryuma Ramen":[-5.153317,119.414911,0],"Ryuma Ramen Nipah Park":[-5.138117,119.450699,0],"Nosh Boulangerie":[-5.149473,119.398636,0],"The Foreign":[-5.144211,119.413749,0],"RM Nelayan":[-5.140777,119.407916,0],"Coto Daeng Tayang":[-5.139582,119.409887,0],"Bubur Ayam Bean":[-5.153594,119.4368875,0],"Muda Mudi":[-5.150877,119.421983,0],"Taichan Samping Benteng Rotterdam":[-5.135347,119.405062,0],"MOOVS Coffee Andi Djemma":[-5.166273,119.428404,0],"Halfhand":[-5.146636,119.409659,0],"Brewbrothers":[-5.133743,119.504902,0],"Taobun":[-5.160605,119.408833,0],"Marktrees":[-5.147126,119.416228,0],"Roket Roastery":[-5.143437,119.452889,0],"Sraya Kopi":[-5.156207,119.414771,0],"Cava":[-5.16049,119.428153,0],"Box Coffee":[-5.142071,119.414559,0],"Warung Makan Surabaya Mas Sugeng":[-5.137722,119.421627,0],"Ayam Goreng & Iga Bakar Kinanti":[-5.164986,119.42577,0],"Lontong Medan Kak Elly":[-5.158839,119.453498,0],"Coto Sederhana":[-5.112941,119.423362,0],"Kai Sushi":[-5.142055,119.411828,0],"Sushi Yatai":[-5.160969,119.421758,0],"Okinawa Sushi":[-5.159078,119.394099,0],"Siomay Ingus":[-5.146811,119.413775,0],"Ikan Bakar Mas Yoyo":[-5.131828,119.412035,0],"Bebek Bule":[-5.177154,119.448243,0],"Coto Amir Khan":[-5.11563,119.527513,0],"Nyuknyang Asia Timor":[-5.128804,119.410074,0],"Mie Awa":[-5.179607,119.440534,0],"Yoshimana Ramen Bar":[-5.148577,119.421246,0],"Skena Coffee":[-5.143547,119.452791,0],"Moko Burger":[-5.13992,119.407088,0],"Hakada Bubur Ayam":[-5.152222,119.414401,0],"Sederhana Ratulangi":[-5.16133,119.417611,0],"Ketoprak":[-5.153245,119.443016,0],"Kopi Konijiwa":[-5.140007,119.410388,0],"Tsuka Ramen":[-5.15934,119.416821,0],"Haraku Ramen":[-5.158787,119.394365,0],"Ruaji Space":[-5.165048,119.457852,0],"Nasi Gandul Pak Memet":[-6.970745,110.434126,0],"Nasi Ayam Bu Pini":[-6.9769,110.427866,0],"Gudeg Koyor Mbak Tum":[-7.001026,110.432981,0],"Nasi Ayam Bu Nyoto":[-6.996133,110.432129,0],"Soto Selan":[-6.977418,110.418365,0],"Nasi Pindang Gajahmada":[-6.98001,110.417319,0],"Asem-Asem Koh Liem":[-6.985552,110.419322,0],"Lunpia Cik Me Me":[-6.984675,110.42181,0],"Lunpia Gang Lombok":[-6.974358,110.427912,0],"Mie Kopyok Pak Dhuwur":[-6.976271,110.416283,0],"Ayam Panggang Mbah Dinem":[-6.988067,110.419875,0],"Soto Mbak Lin":[-6.989089,110.42593,0],"Ayam Goreng Pakne Heksa":[-6.977958,110.431403,0],"Soto Ayam Pak Wito Dargo":[-6.967107,110.399362,0],"Nasi Goreng Babat Bahagia":[-6.975305,110.423983,0],"Gulai Bustaman Pak Sabar":[-6.967351,110.427355,0],"Nasi Ayam Bu Wido":[-6.983294,110.422233,0],"Ayam Kampung Mas Budi":[-6.985561,110.433262,0],"Sego Bancakan Pawonesimbah":[-6.968567,110.425908,0],"Gudeg Abimanyu":[-6.975298,110.412776,0],"Anak Panah Kopi":[-6.981445,110.421325,0],"Kopi Kemenangan":[-6.977076,110.409728,0],"Antarakata Coffee":[-6.993025,110.429559,0],"Steam & Brew":[-6.977335,110.418427,0],"Folkafe Setiabudi":[-7.046998,110.42029,0],"Panna Coffee":[-6.965323,110.412702,0],"Ahead Coffee":[-7.026123,110.418073,0],"Blue Doors":[-6.986084,110.425138,0],"Eastman Coffee House":[-6.991448,110.426398,0],"ARAH Coffee Kota Lama":[-6.966766,110.429768,0]};  // nama -> [lat, lon, 1 = perkiraan (titik jalan)]
 // koordinat yang ditempel pengguna menimpa titik bawaan (disimpan lokal + Firestore)
 var PKEY="makassar-pos-v1",USERPOS={},pushPos=null;
 try{USERPOS=JSON.parse(localStorage.getItem(PKEY)||"{}")||{}}catch(e){}
@@ -566,7 +645,7 @@ function parsePos(t){
     });
     var all=D.filter(function(p){return (f==="all"||p[0]===f)}).length;
     $("minfo").textContent=L2.length+" tempat di peta (dari "+all+"). ☕ kopi, 🍜 makan, 🍰 dessert. Garis putus-putus = posisi perkiraan. Pudar = sudah dikunjungi.";
-    if(!fitted&&L2.length){map.setView([-5.147,119.432],13);fitted=true}
+    if(!fitted&&L2.length){map.setView(CITIES[city].pusat,13);fitted=true}
     if(mine)list();
   }
   function km(a,b){var r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2),y=Math.sin((b[1]-a[1])*r/2);return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a[0]*r)*Math.cos(b[0]*r)*y*y))}
@@ -596,7 +675,7 @@ function parsePos(t){
     window.scrollTo(0,0);
     load(function(){
       if(!map){
-        map=L.map("map").setView([-5.147,119.432],13);
+        map=L.map("map").setView(CITIES[city].pusat,13);
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
         layer=L.layerGroup().addTo(map);
       }
@@ -619,6 +698,7 @@ function parsePos(t){
       $("minfo").textContent=err.code===1?"Izin lokasi ditolak. Aktifkan izin lokasi untuk situs ini di pengaturan HP.":"Lokasi belum tersedia, coba lagi.";
     },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
   };
+  window.onCity=function(){$("nearlist").textContent="";if(map)map.setView(CITIES[city].pusat,13)};
   var orig=window.render;
   window.render=function(){orig.apply(this,arguments);if(document.body.classList.contains("map"))draw()};
   $("q").oninput=function(e){term=e.target.value.trim().toLowerCase();render()};$("qm").oninput=function(e){menuTerm=e.target.value.trim().toLowerCase();render()};

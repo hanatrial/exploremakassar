@@ -1,4 +1,4 @@
-# Checklist Makassar
+# Checklist Kuliner (Makassar & Semarang)
 
 PWA satu halaman (`index.html`), tayang lewat GitHub Pages dari `main`.
 Pemilik menulis dalam bahasa Indonesia santai; jawab singkat dalam bahasa Indonesia.
@@ -28,3 +28,8 @@ Di atas itu, tanya dulu.
 
 - Tempat: `ALL` = `[kategori, nama, alamat, nama_cari, link]`; titik: `GEO[nama] = [lat, lon, 1 kalau perkiraan]`.
 - Centang dan daftar hapus tersimpan di Firestore per nama tempat. Kalau ganti nama, pindahkan centangnya.
+
+## Kota
+- Filter kota: Makassar dan Semarang. Nama tempat Semarang didaftarkan di `SMG` (index.html); yang tidak terdaftar dianggap Makassar.
+- Nama tempat harus unik antar kota (centang disimpan per nama).
+- Semarang: hanya tempat halal. Jangan masukkan: Pak Supar, Tahu Gimbal Pak Edi, Lumpia Mbak Lien, Bakmie Serangkai, Soto Bokoran, Tahu Gimbal Lumayan, Toko Kopi Djuara, Moaci Gemini.
