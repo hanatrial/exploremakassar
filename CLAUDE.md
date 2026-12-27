@@ -39,3 +39,4 @@ Di atas itu, tanya dulu.
 - Urutan sumber menu (termasuk pengganti): Threads dulu; kalau tidak ada, baru ulasan Google Maps.
 - Pemilik tidak suka Mont Blanc: jangan pernah dicantumkan.
 - Kategori `g` (Nasi goreng, Makassar): hanya nasi goreng non-merah.
+- Pemilik tidak suka es teler dan umbi-umbian (ubi, singkong, ube, sop ubi): jangan dicantumkan.
