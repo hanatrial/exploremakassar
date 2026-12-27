@@ -33,3 +33,4 @@ Di atas itu, tanya dulu.
 - Filter kota: Makassar dan Semarang. Nama tempat Semarang didaftarkan di `SMG` (index.html); yang tidak terdaftar dianggap Makassar.
 - Nama tempat harus unik antar kota (centang disimpan per nama).
 - Semarang: hanya tempat halal. Jangan masukkan: Pak Supar, Tahu Gimbal Pak Edi, Lumpia Mbak Lien, Bakmie Serangkai, Soto Bokoran, Tahu Gimbal Lumayan, Toko Kopi Djuara, Moaci Gemini.
+- Catatan menu tidak memuat: pisang goreng, cireng, ubi goreng, kerupuk, kentang goreng/loaded fries, ceker, bubur ketan hitam (pemilik tidak membelinya).
