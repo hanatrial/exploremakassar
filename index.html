@@ -75,8 +75,7 @@ body.map #list,body.map .foot,body.map #trash{display:none}
 .pin.seen{filter:grayscale(1);opacity:.55}
 .visit{display:flex;align-items:center;gap:8px;margin:6px 0;padding:6px 0;font-weight:600;cursor:pointer}
 .visit input{width:22px;height:22px;margin:0;accent-color:#0f766e}
-.chips.tags{margin-top:6px}
-.chips.tags button{font-size:13px;padding:4px 10px}
+#qm{margin-top:-2px}
 </style>
 </head>
 <body>
@@ -85,9 +84,9 @@ body.map #list,body.map .foot,body.map #trash{display:none}
 <h1>Checklist Makassar</h1>
 <p class="count" id="count"></p>
 <div class="bar"><i id="fill"></i></div>
-<input type="search" id="q" placeholder="Cari nama atau catatan" aria-label="Cari nama tempat">
+<input type="search" id="q" placeholder="Cari nama tempat" aria-label="Cari nama tempat">
+<input type="search" id="qm" placeholder="Cari menu, mis. coto" aria-label="Cari menu">
 <div class="chips" id="chips"></div>
-<div class="chips tags" id="tags" aria-label="Filter catatan"></div>
 </div></header>
 <main><div class="wrap">
 <div id="mapbox">
@@ -293,201 +292,154 @@ function renderTrash(){
   });
 }
 var openN="",NOTES={
-"Haraku Ramen":"Creamy ramen. Halal.",
-"Tsuka Ramen":"Ramen creamy, ulasannya bilang gurih dan creamy. Mulai Rp10 ribuan.",
-"Kopi Konijiwa":"Mendoannya enak.",
-"Sederhana Ratulangi":"Nasi padang. Cabang yang disarankan di Threads.",
-"Halfhand":"Masuk top 3 dua orang. (dari Threads)",
-"Brewbrothers":"Masuk top 3. (dari Threads)",
-"Taobun":"Untuk yang suka kopi aren. (dari Threads)",
-"Marktrees":"Masuk top 3. (dari Threads)",
-"Roket Roastery":"Disebut di dua post. (dari Threads)",
-"Sraya Kopi":"Enak dan harganya terjangkau. (dari Threads)",
-"Cava":"Suasananya asyik; disebut di dua post. (dari Threads)",
-"Box Coffee":"Kursinya nyaman. (dari Threads)",
-"Warung Makan Surabaya Mas Sugeng":"Nasi goreng smokey, mulai 18 ribu. (dari Threads)",
-"Ayam Goreng & Iga Bakar Kinanti":"Iga bakar, kangkung goreng; buka 24 jam. (dari Threads)",
-"Lontong Medan Kak Elly":"Nasi gurih, jualan di teras rumah. (dari Threads)",
-"Coto Sederhana":"Paru crispy. (dari Threads)",
-"Kai Sushi":"Sushi, udon, dry ramen; banyak yang setuju. (dari Threads)",
-"Sushi Yatai":"Terjangkau, sudah sekitar 10 tahun. (dari Threads)",
-"Okinawa Sushi":"Diberi nilai 8,7/10. (dari Threads)",
-"Siomay Ingus":"Siomay goreng, mie gepeng pedas. (dari Threads)",
-"Ikan Bakar Mas Yoyo":"Seafood. (dari Threads)",
-"Bebek Bule":"Hidden gem warga lokal. (dari Threads)",
-"Coto Amir Khan":"Wajib coba. (dari Threads)",
-"Nyuknyang Asia Timor":"Nyuknyang. (dari Threads)",
-"Mie Awa":"Mie. (dari Threads)",
-"Yoshimana Ramen Bar":"Jawaban untuk makan di bawah 50 ribu. (dari Threads)",
-"Sop Konro & Iga Bakar Karebosi":"Disebut 6 orang; iga bakarnya favorit nomor 1 salah satu penulis.",
-"Taichan Samping Benteng Rotterdam":"Postingannya 106 like, dibilang enak banget.",
-"Pallubasa Serigala":"Paling banyak disebut (7). Ada yang mencobanya di cabang Kelapa Gading.",
-"RM Nelayan":"Seafood, disebut 3 orang.",
-"Coto Daeng Tayang":"Disebut 2 orang.",
-"Sate Masemasea":"Disebut 2 orang.",
-"Kios Semarang":"Disebut 2 orang.",
-"Mie Ayam BTP":"Disebut 2 orang.",
-"Muda Mudi":"Es pisang ijo, disebut 2 orang.",
-"Bubur Ayam Bean":"Hidden gem: bubur, mie yamin, cimol keju.",
-"Psalm Bake & Brew":"Roti 100% sourdough (83 like).",
-"Patala":"Disebut 3 orang. Nasi goreng sekitar Rp25-30 ribu.",
-"Srumpun Rasa":"Disebut 2 orang.",
-"Kopi Sena":"Disebut 5 orang, tidak terlalu manis.",
-"Kopi Teori":"Disebut 4 orang.",
-"Institut Kopi":"Buka 24 jam.","Squid Coffee":"Buka 24 jam.","Base Coffee":"Buka 24 jam, kopi murah, banyak yang nugas.","Houslatte Hasanuddin":"Buka 24 jam.",
-"Toko Kopi Oma - Post Cantoor":"Buka 07.00. Ada kopi dan dessert, cheesecake-nya dipuji di ulasan.",
-"Baree Coffee":"Buka 07.00. Kue-nya disebut enak di ulasan.",
-"Kaori Coffee BTP":"Paling tenang, ada colokan di tiap meja. Cocok buat kerja.","Sugiban Cafe":"Buka 07.00.","Alternative Coffee & Space 2.0":"Buka 07.00-24.00.",
-"Kopi Ujung":"Roastery sejak 1930-an dekat Losari. Ada Breakfast Series baru. Buka 08.00.",
-"Warung Kopi Phoenam":"Kopi susu tarik legendaris sejak 1946, plus roti kaya atau roti bakar. Buka 05.30.",
-"Warkop Azzahrah BTP":"Ngopi usai subuh dengan kue tradisional (onde-onde, kue lapis). Buka 05.30, dekat jalur lari BTP.",
-"Kedai Kopi Ko Beng":"Paket breakfast 07.00-11.00 sudah termasuk kopi atau teh. Ada roti bakar, songkolo, pisang goreng.",
-"Kedai Lawas":"Kopi Turki dan jalangkote, nuansa rumah nenek yang tenang. Buka 07.00, Senin tutup.",
-"Noice Coffee Roaster":"3 lantai, wifi dan colokan, dekat Fort Rotterdam. Buka 07.30-20.00.",
-"Delicate Society":"Kopi serius plus kue tradisional (barongko). AC dan tenang. Buka 09.00-22.00.",
-"BARCOFFEE":"Dirty latte-nya yang bikin orang balik. Tempat sederhana di kompleks perumahan. Buka 10.00-23.30.",
-"WIRSKOPI":"Menurut Threads tidak terlalu ramai, bisa buat WFC. Menu: dirty, filter, butterscotch, chocolate. Buka 07.00-24.00.",
-"Warkop Telco":"Dua lantai di jalan kecil, owner ramah. Buka 08.00-23.30.",
-"Rumah Kecil":"Outdoor ala kampung Makassar dengan kolam ikan, masuk gang. Buka Kamis-Minggu, sore sampai 23.00.",
-"QINAWA Coffee":"Jauh dari kota jadi sepi. Buka siang.",
-"Kopi Ogud Pettarani":"Kedai kopi take-away. Buka 07.00-22.30.",
-"R57 Coffee":"Paling dibahas di Threads soal kopi susunya.",
-"DELMOE":"Buka Senin-Sabtu 07.00-18.00.","Yield":"Buka tiap hari 07.30-18.00.",
-"Kahii Cafe & Resto":"Di The Alfred Compound. Ada bakehouse, matcha, dan dessert.",
-"Utata Space":"Dekat waduk dengan pemandangan danau. Kafe sekaligus resto, nasi gorengnya dipuji.",
-"Maka Coffee":"Banyak colokan, ada area indoor dan outdoor.",
-"Saku Bar IDN":"Coffee bar gaya grab-and-go. Dirty dan filter direkomendasikan.","Drip and Dough":"Tempat baru, belum banyak ulasan.",
-"Karna Kissaten":"Kopi dan matcha. Buka 07.00-23.00, Sabtu-Minggu sampai 24.00.",
-"Maku Coffee Bar":"Kopi dan snack. Buka 07.00-19.00.",
-"MOOVS Coffee Andi Djemma":"Cabang Andi Djemma.",
-"Kapakata Coffee Roaster":"Kopi sangrai sendiri, barista di slow bar dipuji. Tanpa AC. Jam buka beda antar sumber, cek di Maps.",
-"Senara Coffee & Kitchen":"Rumah tradisional dengan tanaman tropis, wifi dan parkir gratis. Americano dipuji. Buka 10.00-22.00.",
-"Kedai Papa Onny":"Roti bakar, pisang goreng, nasi kuning. Homey, dekat jalur lari Hertasning. Buka 07.00, Senin tutup.",
-"Ayam Goreng Sulawesi Ibu Tini":"Ayam kampung legendaris: ayam goreng atau bakar dan sate ayam. Ber-AC, sering ramai.",
-"RM Paotere":"Seafood pilih sendiri: ikan ditimbang lalu dibakar, bumbu parape, rica-rica, atau pallumara. Buka 09.00-22.00.",
-"Warung Kepiting Sotta":"Seafood. Buka 11.00-21.00, bisa pesan antar.",
-"La Piccola Italy":"Restoran Italia dekat Losari.","Rasa Selatan":"Nasi goreng dan fuyunghai disebut di ulasan.",
-"EIGHTEEN Eatery":"Bánh mì, spring roll, dan puding disebut di ulasan.",
-"Punala":"Makanan kreatif, cocok buat brunch. Kopi dan matcha juga ada.",
-"Sate Uzia":"Buka 11.00-23.30.",
-"Sate Ayam (di Bank BCA Tentara Pelajar)":"Pin ada di Bank BCA. Nama aslinya belum diketahui.",
-"Waroeng 16":"Kaledo jadi menu andalan.",
-"Cangkir Bakery n Cafe":"Toko kue tradisional dan modern plus kafe. Kue tampah dipuji di ulasan.",
-"Brood Bakery":"Roti keluar jam 09.00 dan 16.00. Taman dengan material batu dan kayu. Buka 08.00-24.00.",
-"American Bakery":"Toko roti lama, aneka roti dan kue. Buka 08.00-22.15.",
-"Alya SnackBox":"Toko kue dan snack box, ada tempat duduk outdoor.",
-"Toko Roti Lesung Pipi":"Toko roti di Mariso, buka 07.00-23.00, ulasannya bilang selalu ramai.",
-"Kinawa Coffee & Roastery":"Menu andalan Saleko (lebih kuat) dan Bonga (lebih lembut), cold white dipuji. Indoor bebas rokok, outdoor area merokok. Parkir mobil agak susah. Buka Senin-Jumat 09.00-23.00, Sabtu-Minggu 07.00-23.30.",
-"Sanang Space":"Di Google terdaftar sebagai cuci mobil, ulasannya bilang kopinya enak dan nyaman buat menunggu mobil dicuci. Menu: tiramisu coffee dan mango. Buka 08.00-24.00. Ada ketoprak.",
-"Kopi Api Coffee Roasters":"Roastery pusat dari lima cabang. Magic, filter Jepang, kopi susu, dan tempe mendoan dipuji. Ber-AC tapi tanpa wifi, agak tersembunyi di Pasar Segar Panakkukang. Buka 08.00-22.00.",
-"TwoThrds Coffee":"Di pintu masuk lapangan padel, nyaman dan bersih, ada menu sarapan. Baru 6 ulasan. Buka 07.00-22.00.",
-"UPNORMAL Perintis":"Kedai pancake dan kopi dengan tempat duduk outdoor. Jaringan nasional, bukan lokal.",
-"Numericca29":"Menu kopi plus masakan Asia. Buka 10.00-23.00, Sabtu-Minggu sampai 24.00.",
-"Warung Mamiicha (Ayam Kremes Sambal Tempong)":"Ayam besar dan sambal tempong dipuji. Pesanan bisa lama dan tidak ada parkir. Di Moncongloe, Maros, cukup jauh. Buka 10.00-21.00.",
-"Soto Banjar Selarata":"Belum ada ulasan. Buka Senin-Sabtu 09.00-22.00, Minggu tutup.",
-"Aroma Coto Gagak":"Warung coto legendaris sejak 1973, kurang dari 10 menit dari Losari. Buka 24 jam.",
-"Bintang Laut (Starfish Club)":"Resto seafood. Buka 10.00-24.00, akhir pekan sampai 00.30.",
-"Guilty Pleasure Burger":"Burger joint di Tidung, bisa pesan antar. Buka 08.00-20.00.",
-"Dast Deli":"Toko roti dan pastry buatan sendiri, donatnya dipuji. Kedai kopi hasil kolaborasi dengan ONW Brews. Bisa dine-in atau bawa pulang. Buka 07.00-22.00.",
-"Kisera Coffee":"Wifi cepat, ada musala, harga terjangkau, cocok buat WFC. Your Broom disebut terlalu manis. Buka 07.00-24.00 (Jumat mulai 08.00, Sabtu-Minggu sampai 01.00).",
-"CRAVY / Not So Fast Perintis":"Sourdough (chocolate parmesan, cranberry cheese) dan donat empuk dipuji, ada juga roti asin (salty bread). Roti awet empuk, parkir gratis. Buka 07.00-21.00.",
-"Ati Raja Restaurant":"Bakso nyuknyang. Bakso goreng vegetarian, kroket, dan es dipuji. Buka 10.00-21.45.",
-"Bakso Ian Bambapuang":"Bakso nyuknyang, murah, dipuji sebagai bakso lokal tradisional. Buka 09.00-15.00.",
-"Bakso LUMING":"Bakso nyuknyang, yang halus goreng paling dipuji. Tidak punya cabang. Buka 10.30-18.00.",
-"Bakso Solo Sido Mampir Mas Heri":"Bakso jawa urat kecil, kuah bening. Warung panas di siang hari. Buka 11.30-20.00.",
-"Bakso Lumayan":"Bakso solo urat kecil, murah. Indomie plus bakso disarankan. Buka 11.00-20.00.",
-"Bakso Mutiara":"Bakso jawa urat kecil, mi pangsitnya juga dipuji. Buka 09.00-22.00.",
-"Bakso Cez":"Bakso lengkap dengan bakso goreng. Bersih, klaim tanpa pengawet dan MSG. Buka 09.00-21.00.",
-"Kangen Bakso":"Bakso goreng disarankan, bakso besar dan kuah berasa. Buka 10.00-21.00, Senin tutup.",
-"Bakso Ibu Perintis":"Dicatat sebagai bakso keju (tebakan dari nama, belum terkonfirmasi di ulasan). Ada keluhan pelayanan lambat. Buka 10.00-22.30.",
-"Bakso Kriwil Paccerakkang":"Bakso keju kriwil dan Bakso Boom XL isi daging cincang dipuji. Antre pakai nomor. Buka 12.30-21.00, Jumat tutup.",
-"Bakso Mas Hari 151":"Bakso keju dan pangsit jawa (tebakan dari angka 151). Mi bakso telur murah dan mengenyangkan. Di Sudiang, jauh dari pusat kota. Buka 09.00-22.00.",
-"1929 Mie":"Pangsit cina halal. Mi chili oil dengan pangsit ayam goreng dan rebus dipuji. Buka 08.00-16.00.",
-"Pangsit Idola":"Pangsit ayam dan bakso dipuji, tapi pelayanan banyak dikeluhkan dan dine-in panas. Buka 10.00-22.00.",
-"Bakso Gepeng 88 x Hong Tang":"Bakso gepeng dengan kuah bawang putih yang wangi, mi tambahan terpisah. Tenang buat ngobrol.",
-"Jen’s Corner":"Salt bread isi keju jadi favorit reviewer, juga pizza bread, bomboloni, cinnamon roll, cromboloni. Stok cepat terbatas, pesan lewat WhatsApp dulu. Buka 07.00-18.00.",
-"Rumah NaiNai":"Mi pangsit, nasi ayam Hainan, pangsit goreng (pedas), bubur ala Sulawesi. Teh tarik dan kopi dipuji. Agak panas saat ramai. Buka 08.00-22.30, Sabtu-Minggu sampai 23.00.",
-"Maka Coffee Pettarani":"Cabang baru di pelataran Kantor POS, satu lokasi dengan Toko Kopi Oma. Baru 11 ulasan yang bilang sudah ramai. Jam buka belum tercatat.",
-"Walka Toko Kopi & Buku":"Kedai kopi gaya street dengan beberapa buku untuk dibaca atau dibeli. Dirty latte dipuji, ada mini slow bar, harga murah, nyaman buat WFC meski ruangan kecil. Buka 07.00-01.00.",
-"Umbra Coffee & Roastery":"Dirty latte dan cold brew dipuji. Mont Blanc dan Strawberry Cloud tidak ada di menu, tanya baristanya. Tempat duduk terbatas, agak tersembunyi (rumah putih papan nama dokter), ada ruang merokok di belakang. Buka 08.00-20.00.",
-"Warkop LaKopi Jl. Lombok":"Kopi susu dan camilan tradisional (ubi goreng, pisang goreng, sop ubi, nasi bakar, mi ayam), harga murah. Ada area merokok dan ruang AC. Buka 06.30-22.30.",
-"Warkop LaKopi Hertasning":"Kopi susu tarik dan es kopi merdeka dipuji, cocok buat sarapan dengan makanan tradisional. Lantai 1 dan 2 (ada lift), ada ruang merokok. Musala kecil dan panas. Buka 08.00-24.00.",
-"Rumah Makan Tirta Sari":"Coto Makassar paling terkenal, juga nasi campur rawon dan nasi sop paru. Harga terjangkau, ramai saat makan siang. Buka Senin-Sabtu 08.30-21.30, Minggu 08.30-17.00.",
-"Bakmi Mangkoek Ayam":"Mi tipis kenyal, porsi pas, murah. Topping pangsit goreng atau rebus dan bakso. Parkir susah dan bisa habis dalam tiga jam di akhir pekan. Buka Senin-Sabtu 08.30-16.00, Minggu tutup.",
-"Pangsit Mie Loka":"Mi dan pangsit dipuji, porsi besar, ada lantai dua yang bersih dan tenang. Buka 07.00-15.00.",
-"Gohyong Botlem & Golden Bowl":"Gohyong dan kwetiau jadi andalan, nasi gorengnya disebut paling juara. Ayam goreng kebanyakan tepung. Buka 12.00-24.00.",
-"FARO Coffee":"Ada tempat duduk outdoor dan jual makanan cepat saji. Buka 07.00-22.00.",
-"Warkop Peng Peng":"Warkop gaya kopitiam dengan menu makanan dan minuman. Jam buka belum tercatat.",
-"Warung Laota":"Resto Kanton/Hong Kong, menu bubur dan dimsum. Cabang Makassar sejak 2021. Buka 08.30-22.00.",
-"Rumah Makan Dapur Kepiting":"Crab house keluarga, andalan kepiting saus Padang, ada ruang ber-AC. Jam buka belum tercatat.",
-"TAKI boutique":"Resto masakan Asia, lagi dibahas di Threads sebagai tujuan makan bareng. Buka 10.00-22.00.",
-"KEDAI ZY":"Resto ayam di kawasan Maradekaya. Jam buka belum tercatat.",
-"Dua Ikan":"Resto ikan di Jl. Adhyaksa, Panakkukang. Jam buka dan fasilitas belum tercatat.",
-"Roti Canai & Bubur Banjar":"Roti canai dan bubur khas Banjar di Tamalate. Jam buka belum tercatat.",
-"Koperasi Al-Ashri":"Tempat makan konsep food court. Buka Senin-Sabtu 08.00-19.00.",
-"Sari Laut Btn Gardenia":"Warung sari laut di kawasan BTN Gardenia. Jam buka belum tercatat.",
-"Negeri Sembilan Melayu Signature & Coffee":"Resto Melayu dan kopi di Sunset Quay CPI, samping Pantai Losari. Buka harian dari pagi sampai tengah malam.",
-"Bakso Anjas Kachak":"Warung bakso di Jl. Sungai Lariang, Sawerigading. Buka 09.00-19.00.",
-"Pojok Kopi Perintis Kemerdekaan":"Kedai kopi di Biringkanaya, cukup jauh di Perintis. Jam buka belum tercatat.",
-"Coffee Mini Tonasa":"Warkop kopi di BTN Tonasa. Buka 24 jam.",
-"PartDua Coffee":"Kedai kopi dengan tempat duduk outdoor, menu kopi dan teh. Pin agak jauh di selatan, dekat perbatasan Gowa. Buka 08.00-23.00.",
-"Man of Culture":"Dirty dan filter direkomendasikan.",
-"Teras Coffee Eatery":"Menu: teras coffee (cinnamon), matcha, caramel macchiato. Kopi gula aren-nya disebut terlalu manis. Buka 07.00-22.00, Jumat-Minggu sampai 23.00.",
-"Happy Healthy":"Menu: soya sips kopsus aren, roasted jasmine milk tea, kopsus dengan soy pudding. Restoran vegetarian dengan dessert sehat. Buka Senin-Sabtu 07.00-17.00.",
-"Djournal Coffee Mall Ratu Indah":"Menu: orange americano. Setahu saya jaringan nasional, bukan lokal. Cocok buat WFC. Buka 10.00-22.00.",
-"Okoni Coffee and Eatery":"Menu: dirty dan mont blanc. Nasi goreng seafood dipuji di ulasan.",
-"Potokoffie Signature":"Menu: chiangmai. Ada steak, burger, dan dessert. Brand dari Kalimantan, outlet pertama di Makassar. Buka 08.00-23.00.",
-"Kopi Kenangan Ruko Monginsidi":"Menu: kopi mantan less sugar. Jaringan nasional. Nyaman buat WFC. Buka sampai 01.00, Jumat-Sabtu 24 jam.",
-"Trek Coffee":"Menu: dirty. Kurang cocok buat kerja karena musik dan panas, lebih enak setelah jam 17.00. Buka 08.00-24.00, Sabtu-Minggu mulai 06.00.",
-"Otobai":"Menu: magic. Ada area merokok indoor dan outdoor. Buka 07.00-22.00.",
-"Warkop 69":"Warkop di Jl. Manggala Raya dengan tempat duduk outdoor. Jam buka belum tercatat.",
-"Urbae Coffee":"Buka 24 jam. Cabang lain ada di Antang Raya.",
-"Pangsit Mie Tore 88":"Kedai pangsit dan mie ala Tionghoa. Jam buka belum tercatat.",
-"Ikan Bakar Coang":"Warung ikan bakar di kawasan Jl. Bali, tak jauh dari pelabuhan. Jam buka belum tercatat.",
-"Amin Fried Chicken":"Ayam crispy dan geprek. Buka 09.00-02.00.",
-"Holland Bakery":"Toko roti jaringan (setahu saya nasional, bukan lokal) di Jl. Sulawesi. Buka 08.30-22.00.",
-"Kedai Bujang":"Jenisnya belum jelas (tempat makan atau kafe). Di sekitar UNHAS.",
-"teras kerzent":"Jenisnya belum jelas (tempat makan atau kafe). Di sekitar Toddopuli.",
-"Pak Tjomot Latimojong":"Harga murah, porsi pas, menu beragam. Tempat luas dan ramah anak. Buka 11.00-21.00.",
-"Hamachi Sushi Ramen Resto":"Sushi kelas menengah, suasana Japandi, bingsoo dipuji. Isian tuna kurang segar dan porsi ramen kering kecil. Buka 11.00-22.00.",
-"MEIJI Sushi - Teppanyaki - Grill":"Tonkotsu chicken ramen disebut terbaik di Makassar, plus truffle chawan mushi dan shrimp popcorn. Ada musala dan parkir gratis. Satu ulasan mengeluh makanan datang lebih dari satu jam. Buka 11.00-22.00.",
-"Ryuma Ramen":"Halal. Pink Curry Ramen, gyoza, dan chicken momo dipuji. Lebih mahal dari ramen biasa dan porsi ramen kecil. Buka 11.00-24.00, Sabtu-Minggu sampai 01.00, Selasa tutup.",
-"Sop Konro Bawakaraeng":"Konro bakar dengan kuah mirip coto, rasa autentik. Ulasan campur soal kenyamanan dan pelayanan, nasi atau kuah kadang kurang panas. Buka 10.00-22.00.",
-"Storia Coffee and Roastery":"Kedai kopi dan roastery di Jl. Topaz Raya, Masale. Ada cabang lain di Jl. Perintis Kemerdekaan. Jam buka belum tercatat.",
-"Doyan Ayam Ujung Pandang":"Resto ayam dan masakan Indonesia di Jl. Ahmad Yani. Jam buka belum tercatat.",
-"RM Ikan Bakar Arayas Kalimantan 70":"Rumah makan ikan bakar di Jl. Kalimantan, Wajo. Jam buka belum tercatat.",
-"Ta Wan Trans Studio":"Resto Chinese food di Trans Studio Mall. Setahu saya jaringan restoran, bukan lokal. Buka 09.00-22.00.",
-"Warung Kopi Phoenam":"Kopi susu tarik legendaris sejak 1946, plus roti kaya atau roti bakar. Buka 06.00-18.00 menurut Google (05.30 di daftar awal).",
-"Kedai Lawas":"Kopi Turki dan jalangkote, nuansa rumah nenek yang tenang. Wifi kuat, cocok buat kerja, tapi agak bising saat ramai, tanpa musala, parkir terbatas. Buka 07.00, Senin tutup.",
-"Goffee Espresso & Toast":"Wifi bagus, direkomendasikan buat WFC. Tiga lantai, musala di lantai 3, ada bau asap rokok di lantai 1. Buka 10.00-22.00, Sabtu-Minggu sampai 23.00.",
-"TAB Slow Bar Coffee":"Rating 5,0. Ulasan bilang enak dipakai kerja seharian. Buka 10.00-23.00, Sabtu sampai 24.00.",
-"Kopi Ogud Pettarani":"Kedai kopi dengan wifi cepat dan parkir gratis, kadang berisik. Buka 07.00-22.30.",
-"Toko Kopi Oma - Post Cantoor":"Kopi dan dessert, cheesecake dipuji. Sofa nyaman, indoor dan outdoor, parkir mudah, ada smoking room, enak buat kerja. Buka 07.00-23.00, Jumat-Minggu sampai 24.00.",
-"Kopi Ujung":"Roastery sejak 1930-an dekat Losari. Ada Breakfast Series baru. Ada colokan, cukup nyaman buat laptop, tempat kecil. Buka 08.00-22.00.",
-"Rouna Coffee":"Enak buat kerja dan santai, area rokok dan non-rokok terpisah, ada musala. Malam bisa terlalu ramai. Buka 07.00-24.00, Jumat-Sabtu sampai 01.00.",
-"Ryuma Ramen":"Halal. Pink Curry Ramen, gyoza, chicken momo, dan Truffle Chirashi Zushi dipuji. Lebih mahal dari ramen biasa, porsi ramen kecil. Mappanyukki: Senin-Jumat 11.00-24.00, Sabtu-Minggu 11.00-01.00, Selasa tutup, diskon 20% setelah jam 22.00.",
-"Kahii Cafe & Resto":"Di The Alfred Compound. Ada bakehouse, matcha, dan dessert. Sering penuh dan bising, kurang cocok buat kerja.",
-"Brood Bakery":"Roti keluar jam 09.00 dan 16.00. Taman luas, indoor dan outdoor. Wifi dan pelayanan lambat. Buka 08.00-24.00.",
-"Postropis Coffee & Space":"Lagi dibahas di Threads. Area merokok ber-AC, musala, toilet. Buka 07.00-22.00, Sabtu-Minggu sampai 23.00.",
-"Cure ID":"Blueberry cheesecake dan suasana fotogenik dipuji. Matcha terlalu manis. Buka 07.00-24.00, Jumat-Sabtu sampai 01.00.",
-"Teras Yama":"Konsep take-away dengan dua bar untuk duduk, ada jalangkote. Kopi susu gula aren manis, sering penuh. Buka 08.00-21.00.",
-"MCH Coffee Shop Faisal":"Buka 24 jam, harga murah, satu ulasan bilang good for WFC.",
-"Grind & Pull":"Resto sekaligus kafe, menu Asia, Indonesia, dan Western. Buka 10.00-23.00.",
-"Warung Ikan Bakar Rica-rica Ala’":"Warung ikan bakar di kawasan Baru. Jam buka belum tercatat.",
-"RM 888 Wu Mala Tang":"Mala tang dan masakan Sichuan. Rating 5,0 tapi baru 15 penilaian. Buka 10.00-22.00, Senin tutup.",
-"Ryuma Ramen Nipah Park":"Buka 10.00-22.00 tiap hari. Dry mala ramen dan pudding Jepang dipuji, satu ulasan bilang tiap meja ada colokan. Truffle Chirashi Zushi sering tidak ready di sini.",
-"Kitchenette Trans Studio Makassar":"Di lobby Trans Studio Mall. Pasta dan steak dipuji. Buka 10.00-22.00. Tebakan dari nama.",
-"Hooray Dessert":"Dessert dan es krim, lagi ramai di Threads. Buka 10.00-22.00.",
-"The Foreign":"Menu: matcha mochi cheesecake. Kafe sekaligus resto, buka 08.00-23.00.",
-"Daje Toast":"Tebakan untuk t00st. Roti gandum isi kelapa gula merah, kacang, dan ayam. Buka 24 jam.",
-"Rabica Coffee Bar":"Menu: dirty latte. Signature coffee dipuji, pilihan biji banyak, ada pastry. Kata pemosting Threads bisa buat WFC. Buka 10.00-22.00.",
-"BlackChair Coffee (Jl. Macan)":"Kedai kopi cozy, harga murah. Jam buka belum tercatat.",
-"Blackchair Coffee Nusantara":"Di Makassar Creative Hub, ada rooftop pemandangan laut. Filter coffee dan jajanan tradisional dipuji. Buka 07.00-21.00.",
-"SULA Kedua by Man of Culture":"Kedai kecil, kopi terjangkau, iced long black dipuji. Buka 06.30-21.00.",
-"SEIKA RSVP":"Harus reservasi, tidak menerima walk-in menurut ulasan. Cheesecake dan minuman mango sticky rice dipuji. Buka 10.00-23.00.",
-"Gustoso Gelato & Sorbet":"Rasa gelato berganti tiap hari. Ferrero Rocher, pistachio cheesecake, dan pizza brick oven dipuji. Buka 09.30-22.00.",
-"Cupcake Days":"Kedai jajanan manis, terdaftar sebagai coffee shop. Jam buka belum tercatat.",
-"Jajanan Bang Da’eng":"Jajanan dan dessert di depan Apotek Al Azzura. Ada lapak lain di Dg Tata. Jam buka belum tercatat."
+"Toko Kopi Oma - Post Cantoor":"Cheesecake, Matcha, Kopi susu, Nasi goreng, Bakso",
+"Baree Coffee":"Es krim",
+"Kaori Coffee BTP":"Coklat, Matcha, Dirty",
+"TAB Slow Bar Coffee":"Americano, Manual brew, Lemon tea",
+"Kopi Ujung":"Latte",
+"Sugiban Cafe":"Nasi goreng",
+"Warung Kopi Phoenam":"Kopi susu, Toast, Roti kaya, Kopi tarik",
+"Kedai Kopi Ko Beng":"Rice bowl, Teh tarik, Siomay",
+"Kedai Lawas":"Manual brew, Toast, Bubur ayam",
+"Noice Coffee Roaster":"Latte",
+"WIRSKOPI":"Mont Blanc, Dirty, Latte",
+"Kopi Ogud Pettarani":"Mie ayam, Coklat, Americano",
+"Yield":"Matcha, Kopi susu, Latte",
+"Kahii Cafe & Resto":"Matcha, Cheesecake, Sea salt latte, Es krim, Tiramisu",
+"Rouna Coffee":"Kopi hitam, Burger, Cheesecake",
+"Houslatte Hasanuddin":"Americano",
+"Man of Culture":"Dirty, Latte, Manual brew, Udon",
+"Goffee Espresso & Toast":"Donat",
+"Utata Space":"Nasi goreng",
+"Saku Bar IDN":"Coklat, Cookies",
+"Drip and Dough":"Latte, Dirty",
+"Microlab Coffee":"Latte, Magic",
+"Karna Kissaten":"Matcha, Latte",
+"Maku Coffee Bar":"Donat, Coklat",
+"Omaha Coffee":"Dirty, Latte, Matcha",
+"MOOVS Coffee Andi Djemma":"Matcha",
+"Kinawa Coffee & Roastery":"Sea salt latte, Cold brew, Kopi aren",
+"Sanang Space":"Ada ketoprak. Pizza, Matcha, Sate taichan",
+"Kopi Api Coffee Roasters":"Manual brew",
+"Umbra Coffee & Roastery":"Dirty, Latte, Mont Blanc",
+"Kisera Coffee":"Coklat",
+"Walka Toko Kopi & Buku":"Dirty, Latte",
+"Djournal Coffee Mall Ratu Indah":"Cold brew",
+"Okoni Coffee and Eatery":"Nasi goreng",
+"Potokoffie Signature":"Matcha, Steak",
+"Trek Coffee":"Es krim, Nasi kebuli",
+"Postropis Coffee & Space":"Matcha",
+"Cure ID":"Nasi goreng",
+"Teras Yama":"Kopi susu, Kopi aren",
+"MCH Coffee Shop Faisal":"Matcha",
+"Rabica Coffee Bar":"Cheesecake",
+"BlackChair Coffee (Jl. Macan)":"Dirty, Latte",
+"SEIKA RSVP":"Latte, Cheesecake, Dirty",
+"Blackchair Coffee Nusantara":"Manual brew",
+"Kedai Papa Onny":"Nasi kuning, Bubur ayam",
+"Coto Nusantara":"Coto",
+"GHRILL":"Udang, Chicken wings, Matcha",
+"Pangsit Mie Palu":"Pangsit mie, Nyuknyang, Pangsit goreng",
+"Bandar Tuna":"Ikan parape",
+"Bakmie Ayo":"Mie ayam",
+"Ayam Goreng Sulawesi Ibu Tini":"Ayam goreng",
+"Punala":"Coklat, Matcha, Latte",
+"La Piccola Italy":"Pizza, Pasta, Tiramisu",
+"No 5 Dining Room":"Bakso",
+"EIGHTEEN Eatery":"Salt bread, Matcha",
+"Sate Uzia":"Sate ayam",
+"Bakso Ian Bambapuang":"Bakso, Nyuknyang",
+"Aroma Coto Gagak":"Coto, Pallubasa",
+"Guilty Pleasure Burger":"Burger",
+"Ati Raja Restaurant":"Bakso, Nyuknyang",
+"Bakso LUMING":"Bakso",
+"Bakso Solo Sido Mampir Mas Heri":"Bakso",
+"Bakso Lumayan":"Bakso",
+"Bakso Mutiara":"Bakso",
+"Kangen Bakso":"Bakso, Bakso goreng, Pangsit goreng",
+"Bakso Cez":"Bakso",
+"Bakso Ibu Perintis":"Bakso, Mie ayam",
+"Bakso Kriwil Paccerakkang":"Bakso, Mie ayam",
+"1929 Mie":"Pangsit goreng, Mie ayam",
+"Bakso Mas Hari 151":"Bakso",
+"Pangsit Idola":"Bakso",
+"Bakso Gepeng 88 x Hong Tang":"Bakso",
+"Rumah Makan Tirta Sari":"Nasi campur, Coto",
+"Rumah NaiNai":"Bubur, Teh tarik, Lemon tea",
+"Bakmi Mangkoek Ayam":"Mie ayam, Bakso",
+"Pangsit Mie Loka":"Pangsit mie",
+"Gohyong Botlem & Golden Bowl":"Gohyong, Kwetiau, Nasi goreng, Ayam goreng, Udang",
+"Warung Laota":"Dimsum, Bubur",
+"TAKI boutique":"Pasta, Es krim",
+"Negeri Sembilan Melayu Signature & Coffee":"Kwetiau",
+"Pak Tjomot Latimojong":"Nasi goreng",
+"Bakso Anjas Kachak":"Bakso, Nyuknyang",
+"Hamachi Sushi Ramen Resto":"Sushi, Ramen, Udon, Es krim",
+"MEIJI Sushi - Teppanyaki - Grill":"Sushi, Salmon, Udon, Ramen",
+"Ryuma Ramen":"Ramen, Gyoza, Chicken karaage, Es krim, Curry ramen",
+"Sop Konro Bawakaraeng":"Sop konro, Sop kikil, Konro bakar",
+"Ta Wan Trans Studio":"Mie goreng",
+"Grind & Pull":"Steak, Pasta, Salmon, Thai tea",
+"Warung Ikan Bakar Rica-rica Ala’":"Cumi, Ikan bakar, Ikan parape",
+"Ryuma Ramen Nipah Park":"Ramen",
+"Kitchenette Trans Studio Makassar":"Pasta",
+"Brood Bakery":"Cookies",
+"Nosh Boulangerie":"Croissant, Sourdough",
+"Toko Roti Lesung Pipi":"Latte, Salt bread, Sourdough",
+"CRAVY / Not So Fast Perintis":"Donat, Sourdough, Coklat, Matcha",
+"Hooray Dessert":"Es krim",
+"The Foreign":"Matcha, Toast",
+"Daje Toast":"Toast",
+"Sop Konro & Iga Bakar Karebosi":"Konro bakar",
+"Gustoso Gelato & Sorbet":"Gelato, Pizza, Es krim",
+"Taichan Samping Benteng Rotterdam":"Sate taichan",
+"Pallubasa Serigala":"Pallubasa",
+"RM Nelayan":"Cumi, Ikan parape, Ikan bakar",
+"Sate Masemasea":"Sate",
+"Coto Daeng Tayang":"Coto",
+"Mie Ayam BTP":"Mie ayam",
+"Muda Mudi":"Es pisang ijo, Jalangkote, Bubur, Gado-gado, Spring roll",
+"Bubur Ayam Bean":"Bubur ayam, Cireng",
+"Kios Semarang":"Chicken wings",
+"Psalm Bake & Brew":"Matcha, Sourdough",
+"Patala":"Coklat",
+"Srumpun Rasa":"Latte, Nasi goreng",
+"Kopi Sena":"Donat, Manual brew",
+"Kopi Teori":"Manual brew",
+"Warkop Peng Peng Signature":"Nasi kuning, Mie ayam",
+"Kopi Jagad":"Ayam goreng",
+"GBScientist Cafe":"Nasi goreng, Latte, Pisang goreng",
+"Seev Coffee":"Manual brew",
+"Brewbrothers":"Manual brew, Matcha, Latte",
+"Okanta Coffee":"Matcha, Toast, Americano",
+"Roket Roastery":"Cheesecake, Matcha",
+"Halfhand":"Cheesecake, Americano",
+"Taobun":"Nasi goreng",
+"Marktrees":"Tiramisu",
+"Sraya Kopi":"Nasi goreng, Mie goreng, Sate",
+"Cava":"Latte, Americano, Tiramisu",
+"Box Coffee":"Latte",
+"Warung Makan Surabaya Mas Sugeng":"Mie goreng, Nasi goreng",
+"Ayam Goreng & Iga Bakar Kinanti":"Iga bakar, Ayam goreng",
+"Lontong Medan Kak Elly":"Nasi campur, Rendang, Nasi ayam",
+"Coto Sederhana":"Coto",
+"Kai Sushi":"Sushi, Salmon, Ramen",
+"Siomay Ingus":"Siomay",
+"Sushi Yatai":"Sushi, Ramen",
+"Okinawa Sushi":"Sushi, Salmon",
+"Coto Amir Khan":"Coto",
+"Ikan Bakar Mas Yoyo":"Ikan bakar, Cumi",
+"Bebek Bule":"Bebek goreng",
+"Nyuknyang Asia Timor":"Bakso, Nyuknyang, Bakso goreng",
+"Skena Coffee":"Pizza, Matcha",
+"Mie Awa":"Mie titi",
+"Moko Burger":"Burger",
+"Hakada Bubur Ayam":"Siomay, Bubur ayam",
+"Yoshimana Ramen Bar":"Ramen",
+"Sederhana Ratulangi":"Rendang, Ayam pop, Sate",
+"Kopi Konijiwa":"Mendoannya enak. Butterscotch, Matcha, Cheesecake",
+"Tsuka Ramen":"Ramen",
+"Haraku Ramen":"Creamy ramen."
 };
 var done=new Set();
 try{done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
@@ -499,23 +451,9 @@ function url(p){
   return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s).replace(/%20/g,"+");
 }
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-var tag="",TAGS=[["WFC",/WFC|buat kerja|dipakai kerja|wifi|colokan/i],["Buka pagi",/Buka 0[5-7]|sarapan|breakfast/i],["Buka malam",/24 jam|[-–](2[3-4]|0[0-3])[.:]\d\d/i],
-  ["Murah",/murah|terjangkau|ribuan/i],["Ramen",/ramen/i],["Bakso & mie",/bakso|\bmie?\b|nyuknyang|pangsit|bakmi/i],["Coto & sop",/coto|konro|pallubasa|\bsop\b/i],
-  ["Seafood",/seafood|ikan/i],["Nasi",/\bnasi\b/i],["Roti & kue",/roti|bakery|donat|cake|\bkue\b/i],["Dari Threads",/threads/i]];
-function hit(p){var t=p[1]+" "+(NOTES[p[1]]||"");if(term&&t.toLowerCase().indexOf(term)<0)return false;
-  return !tag||TAGS.some(function(x){return x[0]===tag&&x[1].test(t.replace(/(kurang|tidak) cocok buat kerja/i,""))})}
-function renderTags(){
-  var el0=document.getElementById("tags");var sl=el0.scrollLeft;el0.textContent="";
-  TAGS.forEach(function(x){
-    var c=D.filter(function(p){return (f==="all"||p[0]===f)&&x[1].test((p[1]+" "+(NOTES[p[1]]||"")).replace(/(kurang|tidak) cocok buat kerja/i,""))}).length;
-    if(!c&&tag!==x[0])return;
-    var b=el("button","",x[0]+" "+c);b.setAttribute("aria-pressed",tag===x[0]);
-    b.onclick=function(){tag=tag===x[0]?"":x[0];render()};el0.appendChild(b);
-  });
-  el0.scrollLeft=sl;
-}
+var menuTerm="";
+function hit(p){return p[1].toLowerCase().indexOf(term)>-1&&(!menuTerm||(NOTES[p[1]]||"").toLowerCase().indexOf(menuTerm)>-1)}
 function render(){
-  renderTags();
   var list=document.getElementById("list");list.textContent="";
   var n=0,shown=0;
   ["k","m","d","x"].forEach(function(c){
@@ -545,10 +483,10 @@ function render(){
         gone.add(p[1]);done.delete(p[1]);armedDel="";saveGone();save();refresh();render();
       };
       r.appendChild(lb);r.appendChild(a);r.appendChild(x);list.appendChild(r);
-      if(openN===p[1]){var nt=el("div","note",NOTES[p[1]]||"Belum ada catatan untuk tempat ini.");list.appendChild(nt)}
+      if(openN===p[1]){var nt=el("div","note",NOTES[p[1]]||"Belum ada menu rekomendasi.");list.appendChild(nt)}
     });
   });
-  if(!shown)list.appendChild(el("p","empty",hide&&!term&&!tag&&f==="all"?"Semua sudah dikunjungi.":"Tidak ada tempat yang cocok."));
+  if(!shown)list.appendChild(el("p","empty",hide&&!term&&!menuTerm&&f==="all"?"Semua sudah dikunjungi.":"Tidak ada tempat yang cocok."));
   var v=D.filter(function(p){return done.has(p[1])}).length;
   document.getElementById("count").textContent=v+" dari "+D.length+" sudah dikunjungi";
   var rs=document.getElementById("restore");rs.textContent=(showT?"Tutup daftar dihapus":"Lihat yang dihapus")+" ("+trashList().length+")";renderTrash();
@@ -595,7 +533,7 @@ function parsePos(t){
     cb.onchange=function(){cb.checked?done.add(p[1]):done.delete(p[1]);save();render();if(marks[p[1]])marks[p[1]].openPopup()};
     lb.appendChild(cb);lb.appendChild(el("span","","Sudah dikunjungi"));d.appendChild(lb);
     if(p[2])d.appendChild(el("div","minfo",p[2]));
-    d.appendChild(el("div","",NOTES[p[1]]||"Belum ada catatan."));
+    d.appendChild(el("div","",NOTES[p[1]]||"Belum ada menu rekomendasi."));
     if(g[2])d.appendChild(el("div","minfo","Titik di peta perkiraan (posisi jalan). Cek posisi pasti di Google Maps."));
     var a=el("a","","Google Maps: foto & rute");a.href=url(p);a.target="_blank";a.rel="noopener";d.appendChild(a);
     return d;
@@ -627,7 +565,7 @@ function parsePos(t){
     L2.forEach(function(x){
       var p=x[1],b=el("button","near",p[1]);b.type="button";
       b.appendChild(el("small","",(GEO[p[1]][2]?"± ":"")+(x[0]<1?Math.round(x[0]*1000)+" m":x[0].toFixed(1)+" km")+" garis lurus"+(done.has(p[1])?" · sudah dikunjungi":"")));
-      b.onclick=function(){var m=marks[p[1]];if(!m){$("q").value="";term="";render();m=marks[p[1]]}if(m){$("map").scrollIntoView({block:"center"});map.setView(m.getLatLng(),16);m.openPopup()}};
+      b.onclick=function(){var m=marks[p[1]];if(!m){$("q").value="";term="";$("qm").value="";menuTerm="";render();m=marks[p[1]]}if(m){$("map").scrollIntoView({block:"center"});map.setView(m.getLatLng(),16);m.openPopup()}};
       box.appendChild(b);
     });
   }
@@ -671,7 +609,7 @@ function parsePos(t){
   };
   var orig=window.render;
   window.render=function(){orig.apply(this,arguments);if(document.body.classList.contains("map"))draw()};
-  ["q"].forEach(function(i){$(i).oninput=function(e){term=e.target.value.trim().toLowerCase();render()}});
+  $("q").oninput=function(e){term=e.target.value.trim().toLowerCase();render()};$("qm").oninput=function(e){menuTerm=e.target.value.trim().toLowerCase();render()};
 })();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script>
