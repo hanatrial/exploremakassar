@@ -40,3 +40,4 @@ Di atas itu, tanya dulu.
 - Pemilik tidak suka Mont Blanc: jangan pernah dicantumkan.
 - Kategori `g` (Nasi goreng, Makassar): hanya nasi goreng non-merah.
 - Pemilik tidak suka es teler dan umbi-umbian (ubi, singkong, ube, sop ubi): jangan dicantumkan.
+- Kategori `n` (Nikkudon, Semarang): tanpa jaringan nasional (mis. Yoshinoya) dan tanpa babi.
