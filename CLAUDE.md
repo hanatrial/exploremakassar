@@ -41,3 +41,6 @@ Di atas itu, tanya dulu.
 - Kategori `g` (Nasi goreng, Makassar): hanya nasi goreng non-merah.
 - Pemilik tidak suka es teler dan umbi-umbian (ubi, singkong, ube, sop ubi): jangan dicantumkan.
 - Kategori Nikkudon tidak dipakai lagi; KIN Niku2 masuk Makan.
+
+## Link disimpan pemilik
+- https://x.com/SujinBuilds/status/2137077635113254967
