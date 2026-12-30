@@ -63,6 +63,12 @@ body.map #list,body.map .foot,body.map #trash{display:none}
 #userbtn{font:inherit;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;margin:6px 8px 0 0}
 #login{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px}
 #login[hidden]{display:none}
+#install{position:fixed;inset:0;z-index:3000;background:var(--bg);overflow:auto;padding:40px 24px;text-align:center}
+#install[hidden]{display:none}
+#install img{width:88px;height:88px;border-radius:20px}
+#install ol{text-align:left;max-width:340px;margin:16px auto;line-height:1.5;padding-left:22px}
+#install li{margin-bottom:8px}
+#install button{display:block;margin:10px auto;font:inherit;font-size:17px;font-weight:700;width:min(300px,100%);padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 #login h2{margin:0 0 8px}
 #login button{font:inherit;font-size:18px;font-weight:700;width:min(280px,100%);padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 .mapbar .go{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
@@ -94,6 +100,37 @@ body.map #list,body.map .foot,body.map #trash{display:none}
 </style>
 </head>
 <body>
+<div id="install" role="dialog" aria-label="Pasang aplikasi" hidden></div>
+<script>
+// Di HP, aplikasi harus dipasang dulu ke layar utama. Darurat: tambahkan ?browser=1 di ujung link.
+(function(){
+  var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+  var terpasang=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true;
+  if(!(ios||android)||terpasang||/[?&]browser=1/.test(location.search))return;
+  var box=document.getElementById("install"),dalam=/FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|BytedanceWebview|; wv\)|WhatsApp|Twitter|Barcelona/.test(ua);
+  function isi(judul,langkah){
+    box.textContent="";
+    var img=document.createElement("img");img.src="icons/icon-192.png";img.alt="";box.appendChild(img);
+    var h=document.createElement("h2");h.textContent=judul;box.appendChild(h);
+    var ol=document.createElement("ol");langkah.forEach(function(t){var li=document.createElement("li");li.textContent=t;ol.appendChild(li)});box.appendChild(ol);
+  }
+  function salin(){
+    var b=document.createElement("button");b.type="button";b.textContent="Salin link";
+    b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){b.textContent="Link tersalin"})};
+    box.appendChild(b);
+  }
+  if(dalam){isi("Buka di "+(ios?"Safari":"Chrome")+" dulu",["Tekan menu ⋯ di pojok layar","Pilih “Buka di "+(ios?"Safari":"Chrome")+"”","Lalu ikuti petunjuk pasang di sana"]);salin()}
+  else if(ios){isi("Pasang di iPhone dulu",["Tekan tombol Bagikan (kotak dengan panah ke atas). Di Chrome ada di kanan atas, di Safari di bawah atau di menu ⋯","Gulir lalu pilih “Tambah ke Layar Utama”","Tekan “Tambah”","Buka aplikasi Kuliner dari layar utama"]);salin()}
+  else isi("Pasang di Android dulu",["Tekan menu ⋮ di kanan atas Chrome","Pilih “Instal aplikasi” atau “Tambahkan ke layar utama”","Tekan “Instal”","Buka aplikasi Kuliner dari layar utama. Kalau sudah pernah dipasang, langsung buka dari sana"]);
+  box.hidden=false;
+  addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault();if(dalam)return;
+    var b=document.createElement("button");b.type="button";b.textContent="📲 Instal sekarang";
+    b.onclick=function(){e.prompt();e.userChoice.then(function(c){if(c.outcome==="accepted"){b.remove();isi("Terpasang 🎉",["Tunggu sebentar sampai ikonnya muncul","Buka aplikasi Kuliner dari layar utama"])}})};
+    box.appendChild(b);
+  });
+})();
+</script>
 <div id="login" role="dialog" aria-label="Pilih pengguna" hidden><h2>Siapa kamu?</h2></div>
 <header><div class="wrap">
 <button id="mapbtn" type="button" aria-pressed="false">🗺️ Peta</button>
