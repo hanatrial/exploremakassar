@@ -70,6 +70,8 @@ body.map #list,body.map .foot,body.map #trash{display:none}
 #install li{margin-bottom:8px}
 #install button{display:block;margin:10px auto;font:inherit;font-size:17px;font-weight:700;width:min(300px,100%);padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 #login h2{margin:0 0 8px}
+#login form{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+#login input{font:inherit;font-size:22px;text-align:center;width:min(280px,100%);padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
 #login button{font:inherit;font-size:18px;font-weight:700;width:min(280px,100%);padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 .mapbar .go{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
 .minfo{color:var(--muted);font-size:13px;margin:8px 0 0}
@@ -131,7 +133,7 @@ body.map #list,body.map .foot,body.map #trash{display:none}
   });
 })();
 </script>
-<div id="login" role="dialog" aria-label="Pilih pengguna" hidden><h2>Siapa kamu?</h2></div>
+<div id="login" role="dialog" aria-label="Pilih pengguna" hidden></div>
 <header><div class="wrap">
 <button id="mapbtn" type="button" aria-pressed="false">🗺️ Peta</button>
 <h1>Checklist Kuliner</h1>
@@ -636,14 +638,44 @@ try{done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(Array.from(done)))}catch(e){}}
 (function(){
   var box=document.getElementById("login"),btn=document.getElementById("userbtn");
+  // Imad pakai kata sandi (disimpan sebagai sidik SHA-256). Ini hanya pencegah salah buka, bukan pengamanan kuat.
+  var SANDI="5cc36d97298f2a224c753117c84c04b6d9030696c9800657c67a1f988188afe5",AKEY="kuliner-auth-imad-v1",masuk=false;
+  try{masuk=localStorage.getItem(AKEY)===SANDI}catch(e){}
+  var terkunci=!pilih&&user==="imad"&&!masuk;
   btn.textContent="👤 "+USERS[user];
-  btn.onclick=function(){box.hidden=false};
-  Object.keys(USERS).forEach(function(u){
-    var b=document.createElement("button");b.type="button";b.textContent=USERS[u];
-    b.onclick=function(){try{localStorage.setItem(UKEY,u)}catch(e){}if(u===user){box.hidden=true}else location.reload()};
-    box.appendChild(b);
-  });
-  box.hidden=!pilih;
+  function el2(t,txt){var x=document.createElement(t);if(txt)x.textContent=txt;return x}
+  function lanjut(u){try{localStorage.setItem(UKEY,u)}catch(e){}if(u===user){terkunci=false;box.hidden=true}else location.reload()}
+  function pilihan(){
+    box.textContent="";box.appendChild(el2("h2","Siapa kamu?"));
+    Object.keys(USERS).forEach(function(u){
+      var b=el2("button",USERS[u]);b.type="button";
+      b.onclick=function(){
+        if(u!=="imad"){try{localStorage.removeItem(AKEY)}catch(e){}masuk=false;return lanjut(u)}
+        if(masuk&&user==="imad")return lanjut(u);
+        sandi();
+      };
+      box.appendChild(b);
+    });
+  }
+  function sandi(){
+    box.textContent="";box.appendChild(el2("h2","Kata sandi Imad"));
+    var f=el2("form"),i=el2("input"),ok=el2("button","Masuk"),back=el2("button","Kembali"),err=el2("p");
+    i.type="password";i.inputMode="numeric";i.autocomplete="current-password";i.setAttribute("aria-label","Kata sandi");
+    ok.type="submit";back.type="button";back.onclick=pilihan;
+    f.appendChild(i);f.appendChild(ok);f.appendChild(back);f.appendChild(err);box.appendChild(f);
+    f.onsubmit=function(e){
+      e.preventDefault();
+      crypto.subtle.digest("SHA-256",new TextEncoder().encode("kuliner:"+i.value)).then(function(d){
+        var h=Array.from(new Uint8Array(d)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");
+        if(h!==SANDI){err.textContent="Kata sandi salah.";i.value="";i.focus();return}
+        masuk=true;try{localStorage.setItem(AKEY,h)}catch(e){}lanjut("imad");
+      });
+    };
+    i.focus();
+  }
+  btn.onclick=function(){pilihan();if(!terkunci){var x=el2("button","Batal");x.type="button";x.onclick=function(){box.hidden=true};box.appendChild(x)}box.hidden=false};
+  if(pilih){terkunci=true;pilihan()}else if(terkunci)sandi();
+  box.hidden=!terkunci;
 })();
 var f="all",term="",hide=false,armed=false;
 function url(p){
