@@ -60,6 +60,11 @@ body.map #list,body.map .foot,body.map #trash{display:none}
 .mapbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .mapbar button,#mapbtn{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 #mapbtn{float:right}
+#userbtn{font:inherit;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;margin:6px 8px 0 0}
+#login{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px}
+#login[hidden]{display:none}
+#login h2{margin:0 0 8px}
+#login button{font:inherit;font-size:18px;font-weight:700;width:min(280px,100%);padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 .mapbar .go{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
 .minfo{color:var(--muted);font-size:13px;margin:8px 0 0}
 .locf{display:flex;gap:6px;margin-top:12px;align-items:center}
@@ -89,9 +94,11 @@ body.map #list,body.map .foot,body.map #trash{display:none}
 </style>
 </head>
 <body>
+<div id="login" role="dialog" aria-label="Pilih pengguna" hidden><h2>Siapa kamu?</h2></div>
 <header><div class="wrap">
 <button id="mapbtn" type="button" aria-pressed="false">🗺️ Peta</button>
 <h1>Checklist Kuliner</h1>
+<button id="userbtn" type="button" aria-label="Ganti pengguna"></button>
 <div class="chips cities" id="cities" aria-label="Pilih kota"></div>
 <p class="count" id="count"></p>
 <div class="bar"><i id="fill"></i></div>
@@ -109,7 +116,11 @@ body.map #list,body.map .foot,body.map #trash{display:none}
 <div class="foot"><button id="hide" aria-pressed="false">Sembunyikan yang sudah</button><button id="reset">Reset centang</button><button id="restore">Lihat yang dihapus</button></div><div id="trash"></div>
 </div></main>
 <script>
-var KEY="makassar-visited-v1";
+var USERS={imad:"Imad",ami:"Ami"},UKEY="kuliner-user-v1",user="";
+try{user=localStorage.getItem(UKEY)||""}catch(e){}
+var pilih=!USERS[user];if(pilih)user="imad";
+// Imad memakai data lama; pengguna lain punya daftar "sudah dikunjungi" sendiri. Daftar tempat & yang dihapus dipakai bersama.
+var KEY="makassar-visited-v1"+(user==="imad"?"":"-"+user),DONEF="done"+(user==="imad"?"":"_"+user);
 var CATS={k:"Kopi",m:"Makan",g:"Nasi goreng",n:"Nikkudon",d:"Dessert, roti & kue",f:"Fine dining"};
 var ALL=[
 ["k", "TAB Slow Bar Coffee", "Jl. DR. Leimena No.60"],
@@ -585,6 +596,17 @@ var openN="",NOTES={
 var done=new Set();
 try{done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(Array.from(done)))}catch(e){}}
+(function(){
+  var box=document.getElementById("login"),btn=document.getElementById("userbtn");
+  btn.textContent="👤 "+USERS[user];
+  btn.onclick=function(){box.hidden=false};
+  Object.keys(USERS).forEach(function(u){
+    var b=document.createElement("button");b.type="button";b.textContent=USERS[u];
+    b.onclick=function(){try{localStorage.setItem(UKEY,u)}catch(e){}if(u===user){box.hidden=true}else location.reload()};
+    box.appendChild(b);
+  });
+  box.hidden=!pilih;
+})();
 var f="all",term="",hide=false,armed=false;
 function url(p){
   if(p[4])return p[4];
@@ -813,11 +835,12 @@ try{
   const cur=f=>window[F[f]];
   const known={done:new Set(),gone:new Set(),rest:new Set()};   // keadaan terakhir yang diketahui ada di server
   let ready=false;
+  const col=f=>f==="done"?window.DONEF:f;   // nama kolom di server
   const sendDiff=f=>{
     if(!ready)return;
     const now=cur(f),add=[...now].filter(x=>!known[f].has(x)),rem=[...known[f]].filter(x=>!now.has(x));
-    if(add.length){known[f]=new Set([...known[f],...add]);setDoc(ref,{[f]:arrayUnion(...add)},{merge:true}).catch(()=>{})}
-    if(rem.length){rem.forEach(x=>known[f].delete(x));setDoc(ref,{[f]:arrayRemove(...rem)},{merge:true}).catch(()=>{})}
+    if(add.length){known[f]=new Set([...known[f],...add]);setDoc(ref,{[col(f)]:arrayUnion(...add)},{merge:true}).catch(()=>{})}
+    if(rem.length){rem.forEach(x=>known[f].delete(x));setDoc(ref,{[col(f)]:arrayRemove(...rem)},{merge:true}).catch(()=>{})}
   };
   for(const [fn,f] of [["save","done"],["saveGone","gone"],["saveRest","rest"]]){
     const orig=window[fn];
@@ -828,10 +851,10 @@ try{
   onSnapshot(ref,snap=>{
     if(snap.metadata.hasPendingWrites)return;
     const d=snap.exists()?snap.data():{};
-    for(const f of Object.keys(F))known[f]=new Set(d[f]||[]);
+    for(const f of Object.keys(F))known[f]=new Set(d[col(f)]||[]);
     if(first){ // pertama kali tersambung: gabungkan isi lokal supaya centang lama tidak hilang
       first=false;ready=true;
-      for(const f of Object.keys(F)){const add=[...cur(f)].filter(x=>!known[f].has(x));if(add.length){setDoc(ref,{[f]:arrayUnion(...add)},{merge:true}).catch(()=>{});add.forEach(x=>known[f].add(x))}}
+      for(const f of Object.keys(F)){const add=[...cur(f)].filter(x=>!known[f].has(x));if(add.length){setDoc(ref,{[col(f)]:arrayUnion(...add)},{merge:true}).catch(()=>{});add.forEach(x=>known[f].add(x))}}
     }
     const remote=d.pos||{};
     for(const [n,v] of Object.entries(window.USERPOS))if(!(n in remote))window.pushPos(n,v);   // titik yang dibuat saat offline

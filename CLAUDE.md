@@ -44,3 +44,6 @@ Di atas itu, tanya dulu.
 
 ## Link disimpan pemilik
 - https://x.com/SujinBuilds/status/2137077635113254967
+
+## Pengguna
+- Dua pengguna: Imad dan Ami (pilih nama, tanpa kata sandi). Tanda "sudah dikunjungi" terpisah (kolom `done` untuk Imad, `done_ami` untuk Ami di Firestore). Daftar tempat, yang dihapus, dan titik peta dipakai bersama.
