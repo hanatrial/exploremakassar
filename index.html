@@ -381,6 +381,7 @@ var GKEY="makassar-removed-v1",gone=new Set(),D=[],armedDel="";
 try{gone=new Set(JSON.parse(localStorage.getItem(GKEY)||"[]"))}catch(e){}
 var SMG=new Set(["Nasi Gandul Pak Memet", "Nasi Ayam Bu Pini", "Gudeg Koyor Mbak Tum", "Nasi Ayam Bu Nyoto", "Soto Selan", "Nasi Pindang Gajahmada", "Asem-Asem Koh Liem", "Lunpia Cik Me Me", "Lunpia Gang Lombok", "Mie Kopyok Pak Dhuwur", "Ayam Panggang Mbah Dinem", "Soto Mbak Lin", "Ayam Goreng Pakne Heksa", "Soto Ayam Pak Wito Dargo", "Nasi Goreng Babat Bahagia", "Gulai Bustaman Pak Sabar", "Nasi Ayam Bu Wido", "Ayam Kampung Mas Budi", "Sego Bancakan Pawonesimbah", "Gudeg Abimanyu", "Anak Panah Kopi", "Kopi Kemenangan", "Antarakata Coffee", "Steam & Brew", "Folkafe Setiabudi", "Panna Coffee", "Ahead Coffee", "Blue Doors", "Eastman Coffee House", "ARAH Coffee Kota Lama", "Munro Restaurant", "Silverspoon Restaurant Kota Lama", "Sky Line Dining Gumaya", "The Presidenn by WAGA", "The Hills Dining Restaurant", "Epicure Sky Terrace", "Eden Restaurant", "Sarampe Restaurant", "Over Horizon Resto", "Hei Bara", "KIN Niku2"]);
 var CITIES={mks:{nama:"Makassar",pusat:[-5.147,119.432]},smg:{nama:"Semarang",pusat:[-6.99,110.42]}},CKEY="kuliner-city-v1",city="mks";
+if(user==="ami")delete CITIES.smg;   // Ami hanya melihat Makassar
 try{if(CITIES[localStorage.getItem(CKEY)])city=localStorage.getItem(CKEY)}catch(e){}
 function cityOf(p){return SMG.has(p[1])?"smg":"mks"}
 function refresh(){D=ALL.filter(function(p){return !gone.has(p[1])&&cityOf(p)===city})}
