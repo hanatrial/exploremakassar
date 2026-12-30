@@ -663,14 +663,18 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(Array.from(done)))}c
     i.type="password";i.inputMode="numeric";i.autocomplete="current-password";i.setAttribute("aria-label","Kata sandi");
     ok.type="submit";back.type="button";back.onclick=pilihan;
     f.appendChild(i);f.appendChild(ok);f.appendChild(back);f.appendChild(err);box.appendChild(f);
-    f.onsubmit=function(e){
-      e.preventDefault();
-      crypto.subtle.digest("SHA-256",new TextEncoder().encode("kuliner:"+i.value)).then(function(d){
+    // Masuk otomatis begitu kata sandinya benar; tombol Masuk/Enter tetap bisa dipakai.
+    function cek(tegas){
+      var v=i.value;err.textContent="";
+      crypto.subtle.digest("SHA-256",new TextEncoder().encode("kuliner:"+v)).then(function(d){
+        if(v!==i.value||!i.isConnected)return;
         var h=Array.from(new Uint8Array(d)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");
-        if(h!==SANDI){err.textContent="Kata sandi salah.";i.value="";i.focus();return}
-        masuk=true;try{localStorage.setItem(AKEY,h)}catch(e){}lanjut("imad");
+        if(h===SANDI){masuk=true;try{localStorage.setItem(AKEY,h)}catch(e){}i.blur();return lanjut("imad")}
+        if(tegas||v.length>=6){err.textContent="Kata sandi salah.";i.value="";i.focus()}
       });
-    };
+    }
+    i.oninput=function(){if(i.value)cek(false)};
+    f.onsubmit=function(e){e.preventDefault();cek(true)};
     i.focus();
   }
   btn.onclick=function(){pilihan();if(!terkunci){var x=el2("button","Batal");x.type="button";x.onclick=function(){box.hidden=true};box.appendChild(x)}box.hidden=false};
