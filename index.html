@@ -155,7 +155,7 @@ body.map #list,body.map .foot,body.map #trash{display:none}
 <div class="foot"><button id="hide" aria-pressed="false">Sembunyikan yang sudah</button><button id="reset">Reset centang</button><button id="restore">Lihat yang dihapus</button></div><div id="trash"></div>
 </div></main>
 <script>
-var USERS={imad:"Imad",ami:"Ami"},UKEY="kuliner-user-v1",user="";
+var USERS={imad:"Imad",ami:"Tes"},UKEY="kuliner-user-v1",user="";
 try{user=localStorage.getItem(UKEY)||""}catch(e){}
 var pilih=!USERS[user];if(pilih)user="imad";
 // Imad memakai data lama; pengguna lain punya daftar "sudah dikunjungi" sendiri. Daftar tempat & yang dihapus dipakai bersama.

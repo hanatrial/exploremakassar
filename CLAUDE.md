@@ -46,7 +46,7 @@ Di atas itu, tanya dulu.
 - https://x.com/SujinBuilds/status/2137077635113254967
 
 ## Pengguna
-- Dua pengguna: Imad dan Ami (pilih nama; Imad pakai kata sandi, hanya sidik SHA-256 di index.html, jangan tulis kata sandinya di repo). Ami hanya melihat Makassar. Tanda "sudah dikunjungi" terpisah (kolom `done` untuk Imad, `done_ami` untuk Ami di Firestore). Daftar tempat, yang dihapus, dan titik peta dipakai bersama.
+- Dua pengguna: Imad dan Tes (id internal `ami`, dulu bernama Ami) (pilih nama; Imad pakai kata sandi, hanya sidik SHA-256 di index.html, jangan tulis kata sandinya di repo). Tes hanya melihat Makassar. Tanda "sudah dikunjungi" terpisah (kolom `done` untuk Imad, `done_ami` untuk Ami di Firestore). Daftar tempat, yang dihapus, dan titik peta dipakai bersama.
 
 ## Cara cari di Threads
 - Bawaan: cari seperti biasa.
