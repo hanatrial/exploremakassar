@@ -47,3 +47,6 @@ Di atas itu, tanya dulu.
 
 ## Pengguna
 - Dua pengguna: Imad dan Ami (pilih nama; Imad pakai kata sandi, hanya sidik SHA-256 di index.html, jangan tulis kata sandinya di repo). Ami hanya melihat Makassar. Tanda "sudah dikunjungi" terpisah (kolom `done` untuk Imad, `done_ami` untuk Ami di Firestore). Daftar tempat, yang dihapus, dan titik peta dipakai bersama.
+
+## Cara cari di Threads
+- Jangan berhenti di postingan: cari postingan yang BERTANYA hal itu (mis. "ke mana ya?", "rekomendasi dong"), lalu buka dan baca komentarnya. Jawabannya biasanya ada di komentar.
